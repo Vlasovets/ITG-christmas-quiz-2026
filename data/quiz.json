@@ -81,7 +81,7 @@
         },
         {
           "id": 4,
-          "prompt": "On a night out, YOLO means “You Only Live Once.” What does it stand for when the thing taking a quick look is an object detector?",
+          "prompt": "What does YOLO stand for in the context of machine learning?",
           "answer": "You Only Look Once.",
           "accept": [],
           "explanation": "The original detector predicted boxes and class probabilities from the full image in one network evaluation.",
@@ -126,26 +126,24 @@
         },
         {
           "id": 6,
-          "prompt": "Guinness recorded one company making about 381 million tyres in 2010. Which company was it?",
-          "answer": "The LEGO Group.",
-          "accept": [
-            "LEGO"
-          ],
-          "explanation": "The record covers toy tyres. The tiny solid-rubber tyres were made for LEGO construction sets.",
+          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
+          "answer": "Christmas Island.",
+          "accept": [],
+          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
           "sources": [
             {
-              "label": "Guinness World Records, toy tyre production",
-              "url": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
+              "label": "Australian government, Christmas Island history",
+              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
             }
           ],
           "scoring": "exact",
           "choices": {
-            "A": "Continental",
-            "B": "Michelin",
-            "C": "Bridgestone",
-            "D": "The LEGO Group"
+            "A": "Easter Island",
+            "B": "Christmas Island",
+            "C": "New Year Island",
+            "D": "Ascension Island"
           },
-          "correctChoice": "D"
+          "correctChoice": "B"
         },
         {
           "id": 7,
@@ -172,24 +170,24 @@
         },
         {
           "id": 8,
-          "prompt": "Counting overseas regions, France shares its longest land border with which country?",
-          "answer": "Brazil.",
+          "prompt": "Which country has the most time zones?",
+          "answer": "France.",
           "accept": [],
-          "explanation": "French Guiana is part of France. The French national geographic information council lists the boundary with Brazil at roughly 730 km, longer than the one with Spain.",
+          "explanation": "Guinness counts 12 for France and 13 during part of the year. France’s time zones include places as far apart as Tahiti, Paris and Wallis and Futuna. Russia has 11.",
           "sources": [
             {
-              "label": "French National Council for Geographic Information, p. 34",
-              "url": "https://cnig.gouv.fr/IMG/documents_wordpress/frontiere/2021_d.pdf#page=34"
+              "label": "Guinness World Records, most time zones",
+              "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
             }
           ],
           "scoring": "exact",
           "choices": {
-            "A": "Brazil",
-            "B": "Spain",
-            "C": "Germany",
-            "D": "Belgium"
+            "A": "Russia",
+            "B": "United States",
+            "C": "France",
+            "D": "China"
           },
-          "correctChoice": "A"
+          "correctChoice": "C"
         },
         {
           "id": 9,
@@ -205,23 +203,23 @@
           ],
           "scoring": "exact",
           "choices": {
-            "A": "26,757",
-            "B": "267,570",
+            "A": "27",
+            "B": "5,591",
             "C": "67,527",
-            "D": "126,750"
+            "D": "267,570"
           },
-          "correctChoice": "B"
+          "correctChoice": "D"
         },
         {
           "id": 10,
           "prompt": "In Jürgen Schmidhuber’s published account of influential AI, which technology did he NOT trace back to work from his labs?",
           "answer": "Generative diffusion models.",
           "accept": [],
-          "explanation": "Schmidhuber credits his labs with LSTMs and Highway Networks. He also argues that GANs are a special case of his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
+          "explanation": "Schmidhuber credits his labs with LSTMs and traces neural-network distillation to his 1991 work. He also argues that GANs build on his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
           "sources": [
             {
-              "label": "Schmidhuber, his account of work from his labs",
-              "url": "https://people.idsia.ch/~juergen/most-cited-neural-nets.html"
+              "label": "Schmidhuber, Who invented knowledge distillation with neural networks?",
+              "url": "https://people.idsia.ch/~juergen/who-invented-knowledge-distillation-with-neural-networks.html"
             },
             {
               "label": "Goodfellow et al., Generative Adversarial Nets, NeurIPS 2014",
@@ -236,8 +234,8 @@
           "note": "Score this against Schmidhuber’s published account. The GAN connection is his priority claim. Goodfellow and collaborators published the GAN formulation in 2014.",
           "choices": {
             "A": "Long short-term memory (LSTM)",
-            "B": "Highway Networks",
-            "C": "Generative adversarial networks (GANs)",
+            "B": "Distillation",
+            "C": "GANs",
             "D": "Generative diffusion models"
           },
           "correctChoice": "D"
@@ -265,27 +263,32 @@
         },
         {
           "id": 12,
-          "prompt": "Imagine a TUM lecture so productive that one student leaves with the idea for an engine that will one day power trucks and ships. Which student of Carl von Linde was he?",
-          "answer": "Rudolf Diesel.",
+          "prompt": "You can spot the surname of this former TUM student on fuel pumps and above the doors of jeans shops. What was his surname?",
+          "answer": "Diesel.",
           "accept": [
-            "Diesel"
+            "Rudolf Diesel"
           ],
-          "explanation": "TUM traces Diesel’s initial ideas for his engine to one of Carl von Linde’s lectures.",
+          "explanation": "Rudolf Diesel developed the engine that bears his name. TUM traces his first ideas for it to Carl von Linde’s lectures. The jeans label shares his surname.",
           "sources": [
             {
               "label": "TUM Department of Mechanical Engineering, history",
               "url": "https://www.mec.ed.tum.de/en/mec/ueber-uns/history/"
+            },
+            {
+              "label": "Diesel, denim and store locator",
+              "url": "https://diesel.com/en-us/search-show?cgid=diesel-whatsnew-brand"
             }
           ],
           "scoring": "exact"
         },
         {
           "id": 13,
-          "prompt": "Name the city and US state where Frank Gehry’s research building in this photograph stands.",
+          "prompt": "Where is this building?",
           "answer": "Cambridge, Massachusetts.",
           "accept": [
             "Cambridge, MA",
-            "MIT in Cambridge, Massachusetts"
+            "MIT",
+            "Massachusetts Institute of Technology"
           ],
           "explanation": "This is MIT’s Ray and Maria Stata Center, home to the Computer Science and Artificial Intelligence Laboratory (CSAIL).",
           "sources": [
@@ -320,7 +323,7 @@
         },
         {
           "id": 15,
-          "prompt": "Researchers at Fraunhofer and the university in Erlangen helped make music files small enough to swap over dial-up. What three-character file extension did they settle on in 1995?",
+          "prompt": "This Bavarian invention helped make portable digital music possible. What was it?",
           "answer": "MP3.",
           "accept": [
             ".mp3",
@@ -337,34 +340,38 @@
         },
         {
           "id": 16,
-          "prompt": "One origin story says villagers along the Meuse fried strips of potato when the river froze and they couldn’t catch small fish. Which modern country claims French fries in this story?",
-          "answer": "Belgium.",
+          "prompt": "In 1938 a chemist opened a gas cylinder and found a slippery white powder. That surprise would eventually make fried eggs easier to flip. What name is the material sold under?",
+          "answer": "Teflon.",
           "accept": [
-            "Belgique",
-            "België"
+            "PTFE",
+            "Polytetrafluoroethylene"
           ],
-          "explanation": "The disputed story is attached to what is now Belgium. The evidence for that tale is thin, and food historians also point to early records of fries in France.",
+          "explanation": "Roy Plunkett accidentally discovered PTFE when a gas polymerised in its cylinder. The resulting material became famous as the nonstick coating sold under the Teflon name.",
           "sources": [
             {
-              "label": "History, competing accounts of the origin of fries",
-              "url": "https://www.history.com/articles/french-fries-origin"
+              "label": "Science History Institute, Roy J. Plunkett",
+              "url": "https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/"
             }
           ],
           "scoring": "exact"
         },
         {
           "id": 17,
-          "prompt": "Cambridge researchers put a live camera feed on the web in 1993 to save themselves a disappointing walk. What was the camera watching?",
+          "prompt": "In 1993, what is widely credited as the world’s first webcam began sending images from a lab at the University of Cambridge. What was it pointed at?",
           "answer": "A coffee pot.",
           "accept": [
             "The Trojan Room coffee pot",
             "Coffee machine"
           ],
-          "explanation": "The Trojan Room camera began as an internal feed in 1991. It went on the web in 1993 so people could see whether there was coffee left.",
+          "explanation": "Researchers set up the Trojan Room camera on their local network in 1991 to check whether there was coffee left. In 1993 it began serving fresh images to web browsers.",
           "sources": [
             {
               "label": "University of Cambridge Computer Laboratory, project timeline",
               "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html"
+            },
+            {
+              "label": "Gonville & Caius College, the first webcam",
+              "url": "https://www.cai.cam.ac.uk/news/caian-coffee-pot-and-webcam-award-winning-combination"
             }
           ],
           "scoring": "exact"
@@ -387,7 +394,7 @@
         },
         {
           "id": 19,
-          "prompt": "According to TUM’s own 2026 tally, how many of its scientists and alumni had received a Nobel Prize?",
+          "prompt": "According to TUM’s own 2026 tally, how many of its scientists and alumni had received a Nobel Prize? The closest guess wins.",
           "answer": "Twenty.",
           "accept": [
             "20"
@@ -399,11 +406,12 @@
               "url": "https://www.tum.de/en/about-tum/facts-and-figures/awards-and-honors/nobel-prizes"
             }
           ],
-          "scoring": "exact"
+          "scoring": "closest",
+          "note": "Use absolute difference from 20. Give one point to each team tied for the smallest difference."
         },
         {
           "id": 20,
-          "prompt": "How many minutes would a marathon of all three extended Lord of the Rings films take, using the listed runtimes of the extended cuts? Write one number. The closest team or teams score.",
+          "prompt": "How many minutes would a marathon of all three extended Lord of the Rings films take, using the listed runtimes of the extended cuts? The closest guess wins.",
           "answer": "683 minutes (11 hours 23 minutes).",
           "accept": [],
           "explanation": "The listed extended cuts run 208, 223 and 252 minutes. Some releases count additional fan-club credits, so disc runtimes can differ.",
@@ -427,14 +435,16 @@
       "questions": [
         {
           "id": 21,
-          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
-          "answer": "Christmas Island.",
-          "accept": [],
-          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
+          "prompt": "Guinness recorded one company making about 381 million tyres in 2010. Which company was it?",
+          "answer": "The LEGO Group.",
+          "accept": [
+            "LEGO"
+          ],
+          "explanation": "The record covers toy tyres. The tiny solid-rubber tyres were made for LEGO construction sets.",
           "sources": [
             {
-              "label": "Australian government, Christmas Island history",
-              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
+              "label": "Guinness World Records, toy tyre production",
+              "url": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
             }
           ],
           "scoring": "exact"
@@ -526,14 +536,16 @@
         },
         {
           "id": 26,
-          "prompt": "Which country spans the most time zones when its overseas territories are counted?",
-          "answer": "France.",
-          "accept": [],
-          "explanation": "The overseas territories are spread across multiple oceans. Guinness counts 12 offsets, with a seasonal period in which it counts 13.",
+          "prompt": "Since 1947, the Christmas tree in London’s Trafalgar Square has been a gift from one country, in thanks for Britain’s support during the Second World War. Which country?",
+          "answer": "Norway.",
+          "accept": [
+            "Oslo, Norway"
+          ],
+          "explanation": "The gift commemorates Britain’s support for Norway during the war. The tree is usually a spruce selected from the forests around Oslo.",
           "sources": [
             {
-              "label": "Guinness World Records, most time zones",
-              "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
+              "label": "London City Hall, Christmas at Trafalgar Square",
+              "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas"
             }
           ],
           "scoring": "exact"

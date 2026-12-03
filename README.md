@@ -24,7 +24,7 @@ For the event, build once before going offline. The preview server serves the bu
 4. When time runs out, the envelope closes and is marked complete. Completed envelopes can still be reopened. Progress is saved in this browser for this URL. **Reset progress** clears it after confirmation.
 5. Open **Answer review** when ready to score. Expand individual questions to see answers, accepted alternatives, explanations, and source links.
 
-Each correct answer is worth one point. Question 20 awards one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 28).
+Each correct answer is worth one point. For Questions 19 and 20, give one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 28).
 
 ## Edit and print
 

@@ -21,8 +21,11 @@ type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'
 const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
 const minute = 60_000
 const originalStorageKey = 'eml-christmas-quiz-2027:completed'
-const storageKey = originalStorageKey + ':v2'
+const previousStorageKey = originalStorageKey + ':v2'
+const storageKey = originalStorageKey + ':v3'
 const roundNumbers = ['I', 'II', 'III']
+const movedQuestions = new Map([[6, 21], [21, 6], [26, 8]])
+const replacedQuestions = new Set([8, 16])
 
 function revisedQuestionNumber(id: number) {
   if (id === 1) return 28
@@ -33,10 +36,15 @@ function revisedQuestionNumber(id: number) {
 function readProgress(): number[] {
   try {
     const current = localStorage.getItem(storageKey)
-    const saved: unknown = JSON.parse(current ?? localStorage.getItem(originalStorageKey) ?? '[]')
+    const previous = localStorage.getItem(previousStorageKey)
+    const saved: unknown = JSON.parse(current ?? previous ?? localStorage.getItem(originalStorageKey) ?? '[]')
     if (Array.isArray(saved)) {
       const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 30)
-      return [...new Set(current === null ? ids.map(revisedQuestionNumber) : ids)]
+      if (current !== null) return [...new Set(ids)]
+      const previousIds = previous === null ? ids.map(revisedQuestionNumber) : ids
+      return [...new Set(previousIds
+        .filter(id => !replacedQuestions.has(id))
+        .map(id => movedQuestions.get(id) ?? id))]
     }
   } catch {
     // The board still works in browsers that disable local storage.

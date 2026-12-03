@@ -41,7 +41,7 @@ const pages = quiz.rounds.flatMap((round, index) =>
   [round.questions.slice(0, 5), round.questions.slice(5)].map((questions, half) =>
     tex`\section*{Round ${roman[index]} \quad ${text(round.name)}}%
 \noindent Questions ${questions[0].id}--${questions.at(-1).id}\par\vspace{2mm}
-${index === 0 && half === 0 ? tex`\noindent Award one point per correct answer. Round I answers are single letters. For Question 20, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
+${index === 0 && half === 0 ? tex`\noindent Award one point per correct answer. Round I answers are single letters. For Questions 19 and 20, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
 ${questions.map(entry).join('\n')}`))
 
 const key = tex`\documentclass[11pt,a4paper]{article}
