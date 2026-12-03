@@ -1,6 +1,6 @@
 # EML Christmas Quiz 2027
 
-A projector-friendly advent calendar with 22 questions across three rounds of 7, 8, and 7. Round I is multiple choice. Rounds II and III are open-ended. The quiz mixes pub trivia, local TUM history, research anecdotes, and two visual questions.
+A projector-friendly advent calendar with 25 questions across three rounds of 10, 8, and 7. Round I opens with seven multiple-choice questions followed by three two-minute ranking questions (Questions 8–10). Rounds II and III are open-ended. The quiz mixes pub trivia, local TUM history, research anecdotes, and two visual questions.
 
 ## Launch
 
@@ -24,11 +24,11 @@ For the event, build once before going offline. The preview server serves the bu
 4. When time runs out, the envelope closes and is marked complete. Completed envelopes can still be reopened. Progress is saved in this browser for this URL. **Reset progress** clears it after confirmation.
 5. Open **Answer review** when ready to score. Expand individual questions to see answers, accepted alternatives, explanations, and source links.
 
-Each correct answer is worth one point. For Question 15, give one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 22).
+Each correct answer is worth one point. Questions 8–10 are ranking questions with two minutes on the clock; award one point for the exact full order. For Question 18, give one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 25).
 
 ## Edit and print
 
-Edit [data/quiz.json](data/quiz.json) for questions, answers, accepted alternatives, scoring, sources, and image credits. Keep the three rounds at 7, 8, and 7 questions, numbered in order. For Round I, use four `choices` labelled A through D and set `correctChoice` to the winning letter. Store images in `public/images/` and set their relative file paths, alt text, original source, creator and usage terms in the data. The build validates the question structure and image files.
+Edit [data/quiz.json](data/quiz.json) for questions, answers, accepted alternatives, scoring, sources, and image credits. Keep the three rounds at 10, 8, and 7 questions, numbered in order. For Round I Questions 1–7, use four `choices` labelled A through D and set `correctChoice` to the winning letter. Ranking questions (Questions 8–10) list their options in `items` and set `durationSeconds` (default 60). Store images in `public/images/` and set their relative file paths, alt text, original source, creator and usage terms in the data. The build validates the question structure and image files.
 
 The [answer sheet LaTeX source](print/answer-sheet.tex) is independently editable. When changing round names, update its section labels to match the JSON. The [quizmaster key LaTeX source](print/quizmaster-key.tex) is generated from the JSON. To regenerate the key and both PDFs, install XeLaTeX with `geometry` and `fontspec`, then run:
 

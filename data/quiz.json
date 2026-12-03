@@ -175,6 +175,99 @@
             "D": "Generative diffusion models"
           },
           "correctChoice": "D"
+        },
+        {
+          "id": 8,
+          "prompt": "Rank these five countries by population, from largest to smallest.",
+          "items": [
+            "France",
+            "Germany",
+            "Iran",
+            "Thailand",
+            "Turkey"
+          ],
+          "durationSeconds": 120,
+          "answer": "Iran, Turkey, Germany, Thailand, France.",
+          "accept": [],
+          "explanation": "In the UN World Population Prospects (2024 revision), Iran (~92 million) leads Turkey (~87 million) and Germany (~84 million), followed by Thailand (~72 million) and France (~67–69 million, depending on overseas territories).",
+          "sources": [
+            {
+              "label": "UN DESA, World Population Prospects 2024",
+              "url": "https://population.un.org/wpp/"
+            },
+            {
+              "label": "World Bank, Total Population (SP.POP.TOTL)",
+              "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Two minutes for this question. Award one point for the exact full order from largest to smallest."
+        },
+        {
+          "id": 9,
+          "prompt": "Rank these five Olympic men’s events by world record (or world best) time, from shortest to longest.",
+          "items": [
+            "200 m breaststroke swimming",
+            "800 m run",
+            "1,000 m single kayak",
+            "1,000 m speed skating",
+            "4,000 m track cycling (team pursuit)"
+          ],
+          "durationSeconds": 120,
+          "answer": "1,000 m speed skating, 800 m run, 200 m breaststroke swimming, 1,000 m single kayak, 4,000 m track cycling (team pursuit).",
+          "accept": [
+            "Speed skating, run, swimming, kayak, cycling"
+          ],
+          "explanation": "The men’s marks are 1:05.37 (1,000 m speed skating, Jordan Stolz), 1:40.91 (800 m run, David Rudisha), 2:04.83 (200 m breaststroke, Shin Ohashi), 3:20.643 (1,000 m single kayak world best, Bálint Kopasz), and 3:40.730 (4,000 m team pursuit, Australia).",
+          "sources": [
+            {
+              "label": "ISU, Speed Skating",
+              "url": "https://www.isu.org/"
+            },
+            {
+              "label": "World Athletics, Men’s 800 m All-Time Top List",
+              "url": "https://www.worldathletics.org/records/all-time-top-lists/sprints/800-metres/outdoor/men/senior"
+            },
+            {
+              "label": "World Aquatics, Swimming Records",
+              "url": "https://www.worldaquatics.com/swimming/records"
+            },
+            {
+              "label": "ICF, Canoe Sprint",
+              "url": "https://www.canoeicf.com/"
+            },
+            {
+              "label": "UCI, Track Cycling",
+              "url": "https://www.uci.org/"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Two minutes for this question. Award one point for the exact full order from shortest to longest time. The ICF tracks official World Best Times in canoe sprint because wind and water conditions vary."
+        },
+        {
+          "id": 10,
+          "prompt": "Rank these five film franchises by unadjusted worldwide box office gross, from highest to lowest.",
+          "items": [
+            "Fast & Furious",
+            "James Bond",
+            "Middle-earth (Lord of the Rings & The Hobbit)",
+            "Star Wars",
+            "Wizarding World (Harry Potter & Fantastic Beasts)"
+          ],
+          "durationSeconds": 120,
+          "answer": "Star Wars, Wizarding World, James Bond, Fast & Furious, Middle-earth.",
+          "accept": [
+            "Star Wars, Harry Potter, James Bond, Fast & Furious, Lord of the Rings"
+          ],
+          "explanation": "By unadjusted worldwide theatrical gross, Star Wars (~$10.7 billion) leads Wizarding World (~$9.6 billion), James Bond (~$7.8 billion), Fast & Furious (~$7.3 billion), and Middle-earth (~$5.9 billion).",
+          "sources": [
+            {
+              "label": "Wikipedia, Highest-grossing film franchises and series",
+              "url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films#Highest-grossing_franchises_and_film_series"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Two minutes for this question. Award one point for the exact full order from highest to lowest unadjusted worldwide gross."
         }
       ]
     },
@@ -182,7 +275,7 @@
       "name": "Lab After Hours",
       "questions": [
         {
-          "id": 8,
+          "id": 11,
           "prompt": "How many hearts does an octopus have?",
           "answer": "Three.",
           "accept": [
@@ -198,7 +291,7 @@
           "scoring": "exact"
         },
         {
-          "id": 9,
+          "id": 12,
           "prompt": "You can spot the surname of this former TUM student on fuel pumps and above the doors of jeans shops. What was his surname?",
           "answer": "Diesel.",
           "accept": [
@@ -218,7 +311,7 @@
           "scoring": "exact"
         },
         {
-          "id": 10,
+          "id": 13,
           "prompt": "Where is this building?",
           "answer": "Cambridge, Massachusetts.",
           "accept": [
@@ -244,7 +337,7 @@
           }
         },
         {
-          "id": 11,
+          "id": 14,
           "prompt": "Which country has the only national flag with a shape other than a rectangle or a square?",
           "answer": "Nepal.",
           "accept": [],
@@ -258,7 +351,7 @@
           "scoring": "exact"
         },
         {
-          "id": 12,
+          "id": 15,
           "prompt": "This Bavarian invention helped make portable digital music possible. What was it?",
           "answer": "MP3.",
           "accept": [
@@ -275,7 +368,7 @@
           "scoring": "exact"
         },
         {
-          "id": 13,
+          "id": 16,
           "prompt": "In 1993, what is widely credited as the world’s first webcam began sending images from a lab at the University of Cambridge. What was it pointed at?",
           "answer": "A coffee pot.",
           "accept": [
@@ -296,7 +389,7 @@
           "scoring": "exact"
         },
         {
-          "id": 14,
+          "id": 17,
           "prompt": "Karel Čapek’s play R.U.R. gave us an enduring word for artificial workers. It came from a Czech word for compulsory labour. What is it?",
           "answer": "Robot.",
           "accept": [
@@ -312,7 +405,7 @@
           "scoring": "exact"
         },
         {
-          "id": 15,
+          "id": 18,
           "prompt": "According to TUM’s own 2026 tally, how many of its scientists and alumni had received a Nobel Prize? The closest guess wins.",
           "answer": "Twenty.",
           "accept": [
@@ -334,7 +427,7 @@
       "name": "The Long Winter Night",
       "questions": [
         {
-          "id": 16,
+          "id": 19,
           "prompt": "Guinness recorded one company making about 381 million tyres in 2010. Which company was it?",
           "answer": "The LEGO Group.",
           "accept": [
@@ -350,7 +443,7 @@
           "scoring": "exact"
         },
         {
-          "id": 17,
+          "id": 20,
           "prompt": "Every year on March 14, the Exploratorium in San Francisco celebrates an international holiday devoted to a particular ratio. Which ratio?",
           "answer": "The ratio of a circle’s circumference to its diameter (pi).",
           "accept": [
@@ -372,7 +465,7 @@
           "scoring": "exact"
         },
         {
-          "id": 18,
+          "id": 21,
           "prompt": "According to a quiz story set at a demographic research institute in Rostock, researchers laid out 10,000 identical-looking objects to model how long people live. The objects were put to work together and failed at different times. A small version could fit in the quizmaster’s pocket. What were they?",
           "answer": "Light bulbs.",
           "accept": [
@@ -390,7 +483,7 @@
           "note": "The source retells a quiz anecdote. Treat the 10,000-object demonstration as the premise of the puzzle."
         },
         {
-          "id": 19,
+          "id": 22,
           "prompt": "In 1654, Otto von Guericke had teams of horses pull in opposite directions on two copper hemispheres, as shown in this engraving. What kept the hemispheres together?",
           "answer": "Atmospheric pressure.",
           "accept": [
@@ -416,7 +509,7 @@
           }
         },
         {
-          "id": 20,
+          "id": 23,
           "prompt": "Since 1947, the Christmas tree in London’s Trafalgar Square has been a gift from one country, in thanks for Britain’s support during the Second World War. Which country?",
           "answer": "Norway.",
           "accept": [
@@ -432,7 +525,7 @@
           "scoring": "exact"
         },
         {
-          "id": 21,
+          "id": 24,
           "prompt": "The roof shells of the Sydney Opera House look different in size and shape, but Jørn Utzon found he could make all of them from sections of one simple three-dimensional form. What was that form?",
           "answer": "A sphere.",
           "accept": [
@@ -448,7 +541,7 @@
           "scoring": "exact"
         },
         {
-          "id": 22,
+          "id": 25,
           "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
           "answer": "The court and the marketplace.",
           "accept": [

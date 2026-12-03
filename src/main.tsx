@@ -14,18 +14,20 @@ type Question = {
   sources: { label: string; url: string }[]
   choices?: Record<'A' | 'B' | 'C' | 'D', string>
   correctChoice?: string
+  items?: string[]
+  durationSeconds?: number
   image?: { file: string; alt: string; url: string; credit: string; licenseUrl: string; changes: string }
 }
 type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'; deadline: number }
 
 const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
 const questionCount = quiz.rounds.reduce((sum, round) => sum + round.questions.length, 0)
-const minute = 60_000
 const originalStorageKey = 'eml-christmas-quiz-2027:completed'
 const roundFormatStorageKey = originalStorageKey + ':v2'
 const previousStorageKey = originalStorageKey + ':v3'
 const fullQuizStorageKey = originalStorageKey + ':v4'
-const storageKey = originalStorageKey + ':v5'
+const shortQuizStorageKey = originalStorageKey + ':v5'
+const storageKey = originalStorageKey + ':v6'
 const roundNumbers = ['I', 'II', 'III']
 const movedQuestions = new Map([[6, 21], [21, 6], [26, 8]])
 const replacedQuestions = new Set([8, 16])
@@ -44,12 +46,13 @@ function revisedQuestionNumber(id: number) {
 function readProgress(): number[] {
   try {
     const current = localStorage.getItem(storageKey)
+    const shortQuiz = localStorage.getItem(shortQuizStorageKey)
     const fullQuiz = localStorage.getItem(fullQuizStorageKey)
     const previous = localStorage.getItem(previousStorageKey)
     const roundFormat = localStorage.getItem(roundFormatStorageKey)
-    const saved: unknown = JSON.parse(current ?? fullQuiz ?? previous ?? roundFormat ?? localStorage.getItem(originalStorageKey) ?? '[]')
+    const saved: unknown = JSON.parse(current ?? shortQuiz ?? fullQuiz ?? previous ?? roundFormat ?? localStorage.getItem(originalStorageKey) ?? '[]')
     if (Array.isArray(saved)) {
-      const maxId = current === null ? 30 : questionCount
+      const maxId = current !== null ? questionCount : shortQuiz !== null ? 22 : 30
       const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= maxId)
       if (current !== null) return [...new Set(ids)]
       const roundFormatIds = previous === null && roundFormat === null ? ids.map(revisedQuestionNumber) : ids
@@ -59,7 +62,10 @@ function readProgress(): number[] {
       const fullQuizIds = fullQuiz !== null ? ids : previousIds
         .filter(id => !replacedRoundThreeQuestions.has(id))
         .map(id => id === 6 ? 22 : id)
-      return [...new Set(fullQuizIds.map(id => shortenedQuestionNumbers.get(id)).filter(id => id !== undefined))]
+      const shortQuizIds = shortQuiz !== null
+        ? ids
+        : fullQuizIds.map(id => shortenedQuestionNumbers.get(id)).filter((id): id is number => id !== undefined)
+      return [...new Set(shortQuizIds.map(id => id >= 8 ? id + 3 : id))]
     }
   } catch {
     // The board still works in browsers that disable local storage.
@@ -88,6 +94,19 @@ function Choices({ choices }: { choices: NonNullable<Question['choices']> }) {
   )
 }
 
+function RankingItems({ items }: { items: NonNullable<Question['items']> }) {
+  return (
+    <ul className="question-items" aria-label="Items to rank">
+      {items.map(item => <li key={item}>{item}</li>)}
+    </ul>
+  )
+}
+
+function formatClock(seconds: number) {
+  const minutes = Math.floor(seconds / 60)
+  return `${minutes}:${String(seconds % 60).padStart(2, '0')}`
+}
+
 function QuestionDialog({ question, round, origin, onClose, onComplete }: {
   question: Question
   round: number
@@ -95,12 +114,13 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
   onClose: () => void
   onComplete: (id: number) => void
 }) {
+  const durationMs = (question.durationSeconds ?? 60) * 1000
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<HTMLButtonElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
   const closingRef = useRef(false)
   const [closing, setClosing] = useState(false)
-  const [clock, setClock] = useState<Clock>({ mode: 'ready', remaining: minute })
+  const [clock, setClock] = useState<Clock>({ mode: 'ready', remaining: durationMs })
   const [now, setNow] = useState(Date.now)
   const ms = clock.mode === 'running' ? Math.max(0, clock.deadline - now) : clock.remaining
   const seconds = Math.ceil(ms / 1000)
@@ -154,8 +174,8 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
     const time = Date.now()
     setNow(time)
     setClock(clock.mode === 'ready'
-      ? { mode: 'ready', remaining: minute }
-      : { mode: 'running', deadline: time + minute })
+      ? { mode: 'ready', remaining: durationMs }
+      : { mode: 'running', deadline: time + durationMs })
   }
 
   const motion = {
@@ -186,7 +206,7 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
       }}
     >
       <div className="fly-envelope"><Envelope id={question.id} /></div>
-      <article className={`question-card ${question.image ? 'question-card--visual' : ''} ${question.choices ? 'question-card--choice' : ''}`}>
+      <article className={`question-card ${question.image ? 'question-card--visual' : ''} ${question.choices ? 'question-card--choice' : ''} ${question.items ? 'question-card--ranking' : ''}`}>
         <header className="card-header">
           <span>Round {roundNumbers[round]} <span className="card-divider">/</span> Question {question.id}</span>
           <button type="button" className="close-button" onClick={() => dismiss(false)}>Close <kbd>Esc</kbd></button>
@@ -195,11 +215,12 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
           {question.image && <figure className="question-photo"><Photo image={question.image} /></figure>}
           <h2 id="question-text" className={question.prompt.length > 220 ? 'question-text--long' : undefined}>{question.prompt}</h2>
           {question.choices && <Choices choices={question.choices} />}
+          {question.items && <RankingItems items={question.items} />}
         </div>
         <footer className="card-footer">
           <div className="timer-block">
             <span className={`clock ${seconds <= 10 ? 'clock--low' : ''}`} role="timer" aria-label={`${seconds} seconds remaining`}>
-              {seconds === 60 ? '1:00' : `0:${String(seconds).padStart(2, '0')}`}
+              {formatClock(seconds)}
             </span>
             <span className="clock-status" aria-live="polite">
               {closing ? (ms === 0 ? 'Time’s up' : '') : { ready: 'Ready', running: 'Counting down', paused: 'Paused' }[clock.mode]}
@@ -211,7 +232,7 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
               {{ ready: 'Start', running: 'Pause', paused: 'Resume' }[clock.mode]} <kbd>Space</kbd>
             </button>
           </div>
-          <div className="time-track" aria-hidden="true"><span style={{ transform: `scaleX(${ms / minute})` }} /></div>
+          <div className="time-track" aria-hidden="true"><span style={{ transform: `scaleX(${ms / durationMs})` }} /></div>
         </footer>
       </article>
     </dialog>
@@ -230,6 +251,7 @@ function Review() {
               <summary><span className="review-number">{question.id}</span><span>{question.prompt}</span></summary>
               <div className="review-body">
                 {question.choices && <Choices choices={question.choices} />}
+                {question.items && <RankingItems items={question.items} />}
                 <p className="answer">{question.correctChoice && `${question.correctChoice}. `}{question.answer}</p>
                 {question.accept.length > 0 && <p><strong>Also accept</strong> · {question.accept.join(' / ')}</p>}
                 <p>{question.explanation}</p>
@@ -319,7 +341,7 @@ function App() {
           <div className="hero">
             <div className="ornament" aria-hidden="true"><span />✦<span /></div>
             <h1>{quiz.title}</h1>
-            <p>Three rounds · {questionCount} questions · One minute per envelope</p>
+            <p>Three rounds · {questionCount} questions · One minute per envelope (two for rankings)</p>
           </div>
 
           <div className="rounds">
