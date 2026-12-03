@@ -1,6 +1,6 @@
 # EML Christmas Quiz 2027
 
-A projector-friendly advent calendar with 30 questions across three rounds. Round I is multiple choice. Rounds II and III are open-ended. The quiz mixes pub trivia, local TUM history, research anecdotes, and five photographs.
+A projector-friendly advent calendar with 30 questions across three rounds. Round I is multiple choice. Rounds II and III are open-ended. The quiz mixes pub trivia, local TUM history, research anecdotes, and four visual questions.
 
 ## Launch
 

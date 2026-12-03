@@ -21,11 +21,13 @@ type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'
 const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
 const minute = 60_000
 const originalStorageKey = 'eml-christmas-quiz-2027:completed'
-const previousStorageKey = originalStorageKey + ':v2'
-const storageKey = originalStorageKey + ':v3'
+const roundFormatStorageKey = originalStorageKey + ':v2'
+const previousStorageKey = originalStorageKey + ':v3'
+const storageKey = originalStorageKey + ':v4'
 const roundNumbers = ['I', 'II', 'III']
 const movedQuestions = new Map([[6, 21], [21, 6], [26, 8]])
 const replacedQuestions = new Set([8, 16])
+const replacedRoundThreeQuestions = new Set([22, 23, 24, 25])
 
 function revisedQuestionNumber(id: number) {
   if (id === 1) return 28
@@ -37,14 +39,18 @@ function readProgress(): number[] {
   try {
     const current = localStorage.getItem(storageKey)
     const previous = localStorage.getItem(previousStorageKey)
-    const saved: unknown = JSON.parse(current ?? previous ?? localStorage.getItem(originalStorageKey) ?? '[]')
+    const roundFormat = localStorage.getItem(roundFormatStorageKey)
+    const saved: unknown = JSON.parse(current ?? previous ?? roundFormat ?? localStorage.getItem(originalStorageKey) ?? '[]')
     if (Array.isArray(saved)) {
       const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 30)
       if (current !== null) return [...new Set(ids)]
-      const previousIds = previous === null ? ids.map(revisedQuestionNumber) : ids
-      return [...new Set(previousIds
+      const roundFormatIds = previous === null && roundFormat === null ? ids.map(revisedQuestionNumber) : ids
+      const previousIds = previous !== null ? ids : roundFormatIds
         .filter(id => !replacedQuestions.has(id))
-        .map(id => movedQuestions.get(id) ?? id))]
+        .map(id => movedQuestions.get(id) ?? id)
+      return [...new Set(previousIds
+        .filter(id => !replacedRoundThreeQuestions.has(id))
+        .map(id => id === 6 ? 22 : id))]
     }
   } catch {
     // The board still works in browsers that disable local storage.

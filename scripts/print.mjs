@@ -18,7 +18,7 @@ const link = (url, label) => tex`\href{${text(url)}}{${text(label)}}`
 function entry(question) {
   const sources = question.sources.map(source => link(source.url, source.label))
   if (question.image) {
-    sources.push(link(question.image.url, 'Photograph') + ': ' +
+    sources.push(link(question.image.url, 'Image') + ': ' +
       link(question.image.licenseUrl, question.image.credit) + '. ' + text(question.image.changes))
   }
   const choices = question.choices && Object.entries(question.choices).map(([letter, option]) =>

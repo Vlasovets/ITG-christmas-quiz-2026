@@ -126,24 +126,26 @@
         },
         {
           "id": 6,
-          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
-          "answer": "Christmas Island.",
-          "accept": [],
-          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
+          "prompt": "What is Scrooge’s first name in Charles Dickens’s A Christmas Carol?",
+          "answer": "Ebenezer.",
+          "accept": [
+            "Ebenezer Scrooge"
+          ],
+          "explanation": "Ebenezer Scrooge is the miser who is visited by three Christmas spirits after a warning from his former business partner, Jacob Marley.",
           "sources": [
             {
-              "label": "Australian government, Christmas Island history",
-              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
+              "label": "Charles Dickens, A Christmas Carol, Project Gutenberg",
+              "url": "https://www.gutenberg.org/ebooks/19337"
             }
           ],
           "scoring": "exact",
           "choices": {
-            "A": "Easter Island",
-            "B": "Christmas Island",
-            "C": "New Year Island",
-            "D": "Ascension Island"
+            "A": "Edward",
+            "B": "Edmund",
+            "C": "Ebenezer",
+            "D": "Ezekiel"
           },
-          "correctChoice": "B"
+          "correctChoice": "C"
         },
         {
           "id": 7,
@@ -451,86 +453,81 @@
         },
         {
           "id": 22,
-          "prompt": "This gold-coated mirror was built for a telescope that would observe the universe in infrared. Which telescope?",
-          "answer": "James Webb Space Telescope.",
-          "accept": [
-            "JWST",
-            "Webb"
-          ],
-          "explanation": "The round mirror in this assembly photograph is Webb’s secondary mirror. It redirects the light collected by the large segmented primary mirror into the telescope’s optics.",
+          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
+          "answer": "Christmas Island.",
+          "accept": [],
+          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
           "sources": [
             {
-              "label": "NASA, secondary mirror installation",
-              "url": "https://science.nasa.gov/asset/webb/webbs-secondary-mirror-installation/"
+              "label": "Australian government, Christmas Island history",
+              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
             }
           ],
-          "scoring": "exact",
-          "image": {
-            "file": "images/photo-22.jpg",
-            "alt": "Technicians in white suits work on a gold-coated mirror and its supporting structure.",
-            "credit": "NASA / Chris Gunn, NASA media",
-            "url": "https://science.nasa.gov/asset/webb/webbs-secondary-mirror-installation/",
-            "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-            "changes": "Resized and re-encoded for projection."
-          }
+          "scoring": "exact"
         },
         {
           "id": 23,
-          "prompt": "In 1947, operators found a real ‘bug’ in a Harvard computer relay and taped it into the logbook. What creature was it?",
-          "answer": "A moth.",
-          "accept": [],
-          "explanation": "The team found the moth in a Mark II relay. Engineers were already using ‘bug’ for faults, which is what made the entry funny.",
+          "prompt": "Every year on March 14, the Exploratorium in San Francisco celebrates an international holiday devoted to a particular ratio. Which ratio?",
+          "answer": "The ratio of a circle’s circumference to its diameter (pi).",
+          "accept": [
+            "Pi",
+            "Circumference divided by diameter",
+            "3.14"
+          ],
+          "explanation": "In US date notation, March 14 is 3/14, matching the first three digits of pi. The Exploratorium started Pi Day in 1988.",
           "sources": [
             {
-              "label": "Smithsonian, logbook with computer bug",
-              "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_334663"
+              "label": "Exploratorium, Pi Day and its history",
+              "url": "https://www.exploratorium.edu/pi"
+            },
+            {
+              "label": "Original quiz wording, LiveJournal",
+              "url": "https://lieutenant2k.livejournal.com/878148.html"
             }
           ],
           "scoring": "exact"
         },
         {
           "id": 24,
-          "prompt": "Ten years before his Nobel for graphene, Andre Geim won an Ig Nobel for making a live animal float in a magnetic field. The animal is normally a better jumper than flyer and can breathe through its skin. What was it?",
-          "answer": "A frog.",
+          "prompt": "According to a quiz story set at a demographic research institute in Rostock, researchers laid out 10,000 identical-looking objects to model how long people live. The objects were put to work together and failed at different times. A small version could fit in the quizmaster’s pocket. What were they?",
+          "answer": "Light bulbs.",
           "accept": [
-            "Live frog"
+            "Lightbulbs",
+            "Incandescent bulbs"
           ],
-          "explanation": "Geim and Michael Berry won the 2000 Ig Nobel for the levitation experiment. A strong enough magnetic field gradient can counter gravity through the weak diamagnetism of the animal’s water-rich body. Geim shared the 2010 Nobel Prize in Physics.",
+          "explanation": "Bulbs of the same model have a typical lifespan, but they burn out at different times. Their failures can illustrate how lifespans vary across a population.",
           "sources": [
             {
-              "label": "Geim’s Nobel lecture, including the experiment photograph",
-              "url": "https://link.aps.org/pdf/10.1103/RevModPhys.83.851#page=3"
-            },
-            {
-              "label": "Nobel Prize in Physics, 2010",
-              "url": "https://www.nobelprize.org/prizes/physics/2010/summary/"
-            }
-          ],
-          "scoring": "exact"
-        },
-        {
-          "id": 25,
-          "prompt": "This Swedish warship heeled over in a gust during its maiden voyage in 1628. What had the crew left open that allowed water to pour in?",
-          "answer": "The gunports.",
-          "accept": [
-            "Cannon ports",
-            "Gun hatches",
-            "The openings for the cannons"
-          ],
-          "explanation": "A gust heeled Vasa over and water entered through its open gunports. The ship was raised more than three centuries later and is now displayed in Stockholm.",
-          "sources": [
-            {
-              "label": "Vasa Museum, the disaster",
-              "url": "https://www.vasamuseet.se/en/explore/vasa-history/disaster"
+              "label": "Vokrug Sveta, original quiz question and explanation",
+              "url": "https://www.vokrugsveta.ru/articles/otvety-blestyashie-10-zakovyristykh-voprosov-iz-chto-gde-kogda-kotorye-ne-vzyal-dazhe-aleksandr-druz-id5783934/"
             }
           ],
           "scoring": "exact",
+          "note": "The source retells a quiz anecdote. Treat the 10,000-object demonstration as the premise of the puzzle."
+        },
+        {
+          "id": 25,
+          "prompt": "In 1654, Otto von Guericke had teams of horses pull in opposite directions on two copper hemispheres, as shown in this engraving. What kept the hemispheres together?",
+          "answer": "Atmospheric pressure.",
+          "accept": [
+            "The pressure of the surrounding air",
+            "The pressure difference between the outside air and the low-pressure interior"
+          ],
+          "explanation": "Von Guericke pumped air out of the joined hemispheres. The higher pressure of the outside air pressed the two halves together. When air was let back in, they could be separated.",
+          "sources": [
+            {
+              "label": "Physics Today, the Magdeburg hemispheres demonstration",
+              "url": "https://physicstoday.aip.org/backscatter/magdeburg-hemispheres"
+            }
+          ],
+          "scoring": "exact",
+          "note": "The name refers to the Magdeburg hemispheres. Physics Today places the 1654 demonstration in Regensburg. If a team says “vacuum,” ask what exerted the force.",
           "image": {
-            "file": "images/photo-27.jpg",
-            "alt": "An elaborately carved wooden warship inside a museum hall.",
-            "credit": "Sonse, CC BY 2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Vasa,_Swedish_warship_1628_(30352310637).jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "file": "images/photo-magdeburg.webp",
+            "alt": "A historic engraving of two teams of horses pulling in opposite directions on a small object.",
+            "credit": "Gaspar Schott, public domain",
+            "url": "https://commons.wikimedia.org/wiki/File:Magdeburg.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "changes": "Resized and re-encoded for projection."
           }
         },
