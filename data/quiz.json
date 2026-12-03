@@ -1,0 +1,563 @@
+{
+  "title": "EML Christmas Quiz 2027",
+  "rounds": [
+    {
+      "name": "Christmas Table",
+      "questions": [
+        {
+          "id": 1,
+          "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
+          "answer": "The court and the marketplace.",
+          "accept": [
+            "Court and market",
+            "Law courts and bazaar"
+          ],
+          "explanation": "The joke is that the two favourite pastimes were taking each other to court and haggling.",
+          "sources": [
+            {
+              "label": "Herodotus, Histories 6.58",
+              "url": "https://sacred-texts.com/book/the-history-of-herodotus/50-6"
+            },
+            {
+              "label": "Link supplied with the original wording",
+              "url": "https://4brain.ru/prodazhi/upravlenie.php"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Herodotus describes ten days of mourning with no public assemblies or elections for magistrates. The remark attributed to Xerxes comes from the quiz anecdote. Score the two institutions given in the answer."
+        },
+        {
+          "id": 2,
+          "prompt": "In which country did the Caesar salad originate?",
+          "answer": "Mexico.",
+          "accept": [
+            "Tijuana, Mexico",
+            "Tijuana"
+          ],
+          "explanation": "It comes from Tijuana. The familiar origin story credits Italian immigrant Caesar Cardini and dates the dish to 1924, although accounts differ about who first made it.",
+          "sources": [
+            {
+              "label": "Associated Press, the centenary in Tijuana",
+              "url": "https://newsroom.ap.org/editorial-photos-videos/detail?itemid=f44bebce866441c590cd42ef0477f546&mediatype=photo"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 3,
+          "prompt": "According to the traditional explanation, what animal gave the Canary Islands their name?",
+          "answer": "Dogs.",
+          "accept": [
+            "Canines"
+          ],
+          "explanation": "Pliny associated the island of Canaria with large dogs. The birds took their name from the islands. The exact origin of the ancient island name is uncertain.",
+          "sources": [
+            {
+              "label": "Traditional etymology and competing explanations",
+              "url": "https://en.wiktionary.org/wiki/Canary_Islands"
+            },
+            {
+              "label": "Canary Islands government, Canarian dog history",
+              "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/ganaderia/galerias/doc/publicaciones/Las-razas-ganaderas-74-75.pdf#page=68"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 4,
+          "prompt": "Before Mario had a single extra life, what did Nintendo make when it was founded in Kyoto in 1889?",
+          "answer": "Playing cards.",
+          "accept": [
+            "Hanafuda",
+            "Flower cards"
+          ],
+          "explanation": "Nintendo started out making hanafuda, Japanese playing cards decorated with flowers and other seasonal motifs.",
+          "sources": [
+            {
+              "label": "Nintendo company history",
+              "url": "https://www.nintendo.com/de-de/Unternehmen/Unternehmen-625946.html"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 5,
+          "prompt": "On a night out, YOLO means “You Only Live Once.” What does it stand for when the thing taking a quick look is an object detector?",
+          "answer": "You Only Look Once.",
+          "accept": [],
+          "explanation": "The original detector predicted boxes and class probabilities from the full image in one network evaluation.",
+          "sources": [
+            {
+              "label": "Redmon et al., CVPR 2016",
+              "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 6,
+          "prompt": "Which artist designed the daisy-shaped Chupa Chups logo in 1969?",
+          "answer": "Salvador Dalí.",
+          "accept": [
+            "Dalí",
+            "Dali"
+          ],
+          "explanation": "Dalí gave the brand its flower-shaped mark. The wrapper puts his design on top of the lollipop, where it stays readable.",
+          "sources": [
+            {
+              "label": "Chupa Chups brand history",
+              "url": "https://www.chupachups.de/geschichte"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 7,
+          "prompt": "Guinness recorded one Danish company making about 381 million tyres in 2010. Which company was it?",
+          "answer": "The LEGO Group.",
+          "accept": [
+            "LEGO"
+          ],
+          "explanation": "The record covers toy tyres. The tiny solid-rubber tyres were made for LEGO construction sets.",
+          "sources": [
+            {
+              "label": "Guinness World Records, toy tyre production",
+              "url": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 8,
+          "prompt": "What is the maximum number of pieces you can make with three straight cuts through a flat pizza, without moving or stacking the pieces?",
+          "answer": "Seven.",
+          "accept": [
+            "7"
+          ],
+          "explanation": "Arrange the cuts so that each meets every earlier cut inside the pizza, with no three cuts crossing in the same spot. They add one, two and three pieces to the original pizza.",
+          "sources": [
+            {
+              "label": "MathWorld, circle division by lines",
+              "url": "https://mathworld.wolfram.com/CircleDivisionbyLines.html"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 9,
+          "prompt": "Counting overseas regions, France shares its longest land border with which country?",
+          "answer": "Brazil.",
+          "accept": [],
+          "explanation": "French Guiana is part of France. The French national geographic information council lists the boundary with Brazil at roughly 730 km, longer than the one with Spain.",
+          "sources": [
+            {
+              "label": "French National Council for Geographic Information, p. 34",
+              "url": "https://cnig.gouv.fr/IMG/documents_wordpress/frontiere/2021_d.pdf#page=34"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 10,
+          "prompt": "How many islands did Statistics Sweden count in its 2013 inventory? Write one number. The closest team or teams score.",
+          "answer": "267,570.",
+          "accept": [],
+          "explanation": "The inventory included artificial islands and tiny islands down to nine square metres. Only 984 had a registered permanent population.",
+          "sources": [
+            {
+              "label": "Statistics Sweden, coast, shores and islands inventory",
+              "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/housing-construction-and-building/land-use/land-use-in-proximity-to-shoreline/pong/statistical-news/coast-shores-and-islands-in-sweden-2013"
+            }
+          ],
+          "scoring": "closest",
+          "note": "Use absolute difference. Give one point to each team tied for the smallest difference."
+        }
+      ]
+    },
+    {
+      "name": "Lab After Hours",
+      "questions": [
+        {
+          "id": 11,
+          "prompt": "How many hearts does an octopus have?",
+          "answer": "Three.",
+          "accept": [
+            "3"
+          ],
+          "explanation": "Two pump blood to the gills and the third pumps it to the rest of the body.",
+          "sources": [
+            {
+              "label": "Smithsonian Magazine, octopus facts",
+              "url": "https://www.smithsonianmag.com/videos/8-mind-boggling-facts-about-the-octopus/"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 12,
+          "prompt": "Imagine a TUM lecture so productive that one student leaves with the idea for an engine that will one day power trucks and ships. Which student of Carl von Linde was he?",
+          "answer": "Rudolf Diesel.",
+          "accept": [
+            "Diesel"
+          ],
+          "explanation": "TUM traces Diesel’s initial ideas for his engine to one of Carl von Linde’s lectures.",
+          "sources": [
+            {
+              "label": "TUM Department of Mechanical Engineering, history",
+              "url": "https://www.mec.ed.tum.de/en/mec/ueber-uns/history/"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 13,
+          "prompt": "Name the city and US state where Frank Gehry’s research building in this photograph stands.",
+          "answer": "Cambridge, Massachusetts.",
+          "accept": [
+            "Cambridge, MA",
+            "MIT in Cambridge, Massachusetts"
+          ],
+          "explanation": "This is MIT’s Ray and Maria Stata Center, home to the Computer Science and Artificial Intelligence Laboratory (CSAIL).",
+          "sources": [
+            {
+              "label": "MIT CSAIL, building and address",
+              "url": "https://www.csail.mit.edu/about/visit-csail"
+            }
+          ],
+          "scoring": "exact",
+          "image": {
+            "file": "images/photo-13.jpg",
+            "alt": "An angular university building with tilted walls and reflective metal cladding.",
+            "credit": "Pablo Valerio, CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:MIT%27s_Stata_Center.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "changes": "Resized and re-encoded for projection."
+          }
+        },
+        {
+          "id": 14,
+          "prompt": "Which country has the only national flag with a shape other than a rectangle or a square?",
+          "answer": "Nepal.",
+          "accept": [],
+          "explanation": "The flag is made of two stacked pennants. Nepal’s constitution specifies a geometric construction for its shape and emblems.",
+          "sources": [
+            {
+              "label": "Constitution of Nepal, Schedule 1",
+              "url": "https://giwmscdnone.gov.np/media/app/public/62/posts/1699176535_82.pdf#page=4"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 15,
+          "prompt": "Researchers at Fraunhofer and the university in Erlangen helped make music files small enough to swap over dial-up. What three-character file extension did they settle on in 1995?",
+          "answer": "MP3.",
+          "accept": [
+            ".mp3",
+            "MPEG Audio Layer III"
+          ],
+          "explanation": "The team adopted .mp3 for MPEG Audio Layer III on 14 July 1995. Erlangen is in Bavaria, and the format grew out of work involving multiple collaborators.",
+          "sources": [
+            {
+              "label": "Fraunhofer IIS, 30 years of the .mp3 extension",
+              "url": "https://www.iis.fraunhofer.de/en/profil/what-makes-us-special/jb/2025/in-brief.html"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 16,
+          "prompt": "One origin story says villagers along the Meuse fried strips of potato when the river froze and they couldn’t catch small fish. Which modern country claims French fries in this story?",
+          "answer": "Belgium.",
+          "accept": [
+            "Belgique",
+            "België"
+          ],
+          "explanation": "The disputed story is attached to what is now Belgium. The evidence for that tale is thin, and food historians also point to early records of fries in France.",
+          "sources": [
+            {
+              "label": "History, competing accounts of the origin of fries",
+              "url": "https://www.history.com/articles/french-fries-origin"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 17,
+          "prompt": "Cambridge researchers put a live camera feed on the web in 1993 to save themselves a disappointing walk. What was the camera watching?",
+          "answer": "A coffee pot.",
+          "accept": [
+            "The Trojan Room coffee pot",
+            "Coffee machine"
+          ],
+          "explanation": "The Trojan Room camera began as an internal feed in 1991. It went on the web in 1993 so people could see whether there was coffee left.",
+          "sources": [
+            {
+              "label": "University of Cambridge Computer Laboratory, project timeline",
+              "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 18,
+          "prompt": "Karel Čapek’s play R.U.R. gave us an enduring word for artificial workers. It came from a Czech word for compulsory labour. What is it?",
+          "answer": "Robot.",
+          "accept": [
+            "Robots"
+          ],
+          "explanation": "Čapek credited his brother Josef with suggesting the word, from robota. The fictional workers were manufactured in a factory.",
+          "sources": [
+            {
+              "label": "Karel Čapek Memorial, life and work",
+              "url": "https://karelcapek.cz/en/life-and-creation/karel-capek"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 19,
+          "prompt": "According to TUM’s own 2026 tally, how many of its scientists and alumni had received a Nobel Prize?",
+          "answer": "Twenty.",
+          "accept": [
+            "20"
+          ],
+          "explanation": "The university’s tally includes figures such as Rudolf Mössbauer and Gerhard Ertl. It counts affiliated scientists and alumni as defined by TUM.",
+          "sources": [
+            {
+              "label": "TUM, Nobel Prizes, 2026 tally",
+              "url": "https://www.tum.de/en/about-tum/facts-and-figures/awards-and-honors/nobel-prizes"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 20,
+          "prompt": "How many minutes would a marathon of all three extended Lord of the Rings films take, using the listed runtimes of the extended cuts? Write one number. The closest team or teams score.",
+          "answer": "683 minutes (11 hours 23 minutes).",
+          "accept": [],
+          "explanation": "The listed extended cuts run 208, 223 and 252 minutes. Some releases count additional fan-club credits, so disc runtimes can differ.",
+          "sources": [
+            {
+              "label": "Trilogy runtime comparison, individual extended cuts",
+              "url": "https://fictionunits.com/converters/lotr-movie-runtimes/"
+            },
+            {
+              "label": "Film series runtime table and credits convention",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)#Home_media"
+            }
+          ],
+          "scoring": "closest",
+          "note": "Use absolute difference from 683 minutes. Give one point to each team tied for the smallest difference."
+        }
+      ]
+    },
+    {
+      "name": "The Long Winter Night",
+      "questions": [
+        {
+          "id": 21,
+          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
+          "answer": "Christmas Island.",
+          "accept": [],
+          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
+          "sources": [
+            {
+              "label": "Australian government, Christmas Island history",
+              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 22,
+          "prompt": "This gold-coated mirror was built for a telescope that would observe the universe in infrared. Which telescope?",
+          "answer": "James Webb Space Telescope.",
+          "accept": [
+            "JWST",
+            "Webb"
+          ],
+          "explanation": "The round mirror in this assembly photograph is Webb’s secondary mirror. It redirects the light collected by the large segmented primary mirror into the telescope’s optics.",
+          "sources": [
+            {
+              "label": "NASA, secondary mirror installation",
+              "url": "https://science.nasa.gov/asset/webb/webbs-secondary-mirror-installation/"
+            }
+          ],
+          "scoring": "exact",
+          "image": {
+            "file": "images/photo-22.jpg",
+            "alt": "Technicians in white suits work on a gold-coated mirror and its supporting structure.",
+            "credit": "NASA / Chris Gunn, NASA media",
+            "url": "https://science.nasa.gov/asset/webb/webbs-secondary-mirror-installation/",
+            "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+            "changes": "Resized and re-encoded for projection."
+          }
+        },
+        {
+          "id": 23,
+          "prompt": "In 1947, operators found a real ‘bug’ in a Harvard computer relay and taped it into the logbook. What creature was it?",
+          "answer": "A moth.",
+          "accept": [],
+          "explanation": "The team found the moth in a Mark II relay. Engineers were already using ‘bug’ for faults, which is what made the entry funny.",
+          "sources": [
+            {
+              "label": "Smithsonian, logbook with computer bug",
+              "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_334663"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 24,
+          "prompt": "Ten years before his Nobel for graphene, Andre Geim won an Ig Nobel for making a live animal float in a magnetic field. The animal is normally a better jumper than flyer and can breathe through its skin. What was it?",
+          "answer": "A frog.",
+          "accept": [
+            "Live frog"
+          ],
+          "explanation": "Geim and Michael Berry won the 2000 Ig Nobel for the levitation experiment. A strong enough magnetic field gradient can counter gravity through the weak diamagnetism of the animal’s water-rich body. Geim shared the 2010 Nobel Prize in Physics.",
+          "sources": [
+            {
+              "label": "Geim’s Nobel lecture, including the experiment photograph",
+              "url": "https://link.aps.org/pdf/10.1103/RevModPhys.83.851#page=3"
+            },
+            {
+              "label": "Nobel Prize in Physics, 2010",
+              "url": "https://www.nobelprize.org/prizes/physics/2010/summary/"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 25,
+          "prompt": "This Swedish warship heeled over in a gust during its maiden voyage in 1628. What had the crew left open that allowed water to pour in?",
+          "answer": "The gunports.",
+          "accept": [
+            "Cannon ports",
+            "Gun hatches",
+            "The openings for the cannons"
+          ],
+          "explanation": "A gust heeled Vasa over and water entered through its open gunports. The ship was raised more than three centuries later and is now displayed in Stockholm.",
+          "sources": [
+            {
+              "label": "Vasa Museum, the disaster",
+              "url": "https://www.vasamuseet.se/en/explore/vasa-history/disaster"
+            }
+          ],
+          "scoring": "exact",
+          "image": {
+            "file": "images/photo-27.jpg",
+            "alt": "An elaborately carved wooden warship inside a museum hall.",
+            "credit": "Sonse, CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Vasa,_Swedish_warship_1628_(30352310637).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "changes": "Resized and re-encoded for projection."
+          }
+        },
+        {
+          "id": 26,
+          "prompt": "Which country spans the most time zones when its overseas territories are counted?",
+          "answer": "France.",
+          "accept": [],
+          "explanation": "The overseas territories are spread across multiple oceans. Guinness counts 12 offsets, with a seasonal period in which it counts 13.",
+          "sources": [
+            {
+              "label": "Guinness World Records, most time zones",
+              "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 27,
+          "prompt": "The roof shells of the Sydney Opera House look different in size and shape, but Jørn Utzon found he could make all of them from sections of one simple three-dimensional form. What was that form?",
+          "answer": "A sphere.",
+          "accept": [
+            "A ball"
+          ],
+          "explanation": "Sydney Opera House’s roof shells could all be cut from the same spherical geometry, making it possible to manufacture repeated components.",
+          "sources": [
+            {
+              "label": "Sydney Opera House, the spherical solution",
+              "url": "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 28,
+          "prompt": "In one famous ML setup, a counterfeiter learns to make convincing samples while a detective learns to spot the fakes. Jürgen Schmidhuber later argued that the setup fits his earlier work on artificial curiosity. What family of models is it?",
+          "answer": "Generative adversarial networks.",
+          "accept": [
+            "GAN",
+            "GANs"
+          ],
+          "explanation": "Goodfellow and collaborators published the GAN formulation in 2014. Schmidhuber argued in 2020 that GANs are a special case of his earlier artificial-curiosity framework. That is his published priority argument.",
+          "sources": [
+            {
+              "label": "Goodfellow et al., NeurIPS 2014",
+              "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html"
+            },
+            {
+              "label": "Schmidhuber, Neural Networks, 2020",
+              "url": "https://www.sciencedirect.com/science/article/pii/S0893608020301283"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Score the family of models. The question does not require agreement with the priority claim."
+        },
+        {
+          "id": 29,
+          "prompt": "Recovered from a Greek shipwreck, these corroded bronze fragments contain gears and inscriptions. They belonged to a hand-operated device made long before telescopes. What kind of events was it built to calculate or predict?",
+          "answer": "Astronomical or calendar events, such as eclipses.",
+          "accept": [
+            "Eclipses",
+            "Movements or positions of the Sun, Moon or planets",
+            "Lunar phases",
+            "Calendar cycles"
+          ],
+          "explanation": "The Antikythera mechanism modelled cycles in the sky and represented calendar information. Surviving inscriptions and gearing give clues to its settings and displays.",
+          "sources": [
+            {
+              "label": "Hellenic Ministry of Culture, the Antikythera mechanism",
+              "url": "https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html"
+            }
+          ],
+          "scoring": "exact",
+          "image": {
+            "file": "images/photo-28.jpg",
+            "alt": "Corroded bronze fragments with traces of gears behind glass.",
+            "credit": "Therese Clutario, CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Fragments_of_the_Antikythera_Mechanism.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "changes": "Resized and re-encoded for projection."
+          }
+        },
+        {
+          "id": 30,
+          "prompt": "NASA put this cover on a record sent into space in 1977. The lines radiating from a point at bottom left give any finder our return address. What astronomical objects act as the landmarks?",
+          "answer": "Pulsars.",
+          "accept": [
+            "Pulsating neutron stars"
+          ],
+          "explanation": "The Voyager Golden Record cover locates the Sun using 14 pulsars. The diagram encodes their distinctive pulse periods so a finder can identify them.",
+          "sources": [
+            {
+              "label": "NASA, decoding the Golden Record cover",
+              "url": "https://science.nasa.gov/mission/voyager/golden-record-cover/"
+            }
+          ],
+          "scoring": "exact",
+          "image": {
+            "file": "images/photo-29.jpg",
+            "alt": "A circular gold plate engraved with diagrams and a pattern of rays at the lower left.",
+            "credit": "NASA / JPL, NASA media",
+            "url": "https://science.nasa.gov/image-detail/voyager-record-cover-446eb9/",
+            "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+            "changes": "Resized and re-encoded for projection."
+          }
+        }
+      ]
+    }
+  ]
+}
