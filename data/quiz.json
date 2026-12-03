@@ -98,7 +98,15 @@
             "C": "Andy Warhol",
             "D": "Joan Miró"
           },
-          "correctChoice": "B"
+          "correctChoice": "B",
+          "answerImage": {
+            "file": "images/answer-chupa-chups.jpg",
+            "alt": "A Chupa Chups strawberry lollipop showing Salvador Dalí’s daisy-shaped logo on the wrapper.",
+            "credit": "Juanedc, CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chupa_Chups_(8187045367).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 5,
@@ -140,7 +148,15 @@
             "C": "67,527",
             "D": "267,570"
           },
-          "correctChoice": "D"
+          "correctChoice": "D",
+          "answerImage": {
+            "file": "images/answer-sweden-islands.jpg",
+            "alt": "A sailboat cruising past wooded islands in the Stockholm archipelago, Sweden.",
+            "credit": "awellmanneredyounglady, CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stockholm_archipelago.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 7,
@@ -186,6 +202,33 @@
             "Thailand",
             "Turkey"
           ],
+          "ranking": [
+            {
+              "label": "Iran",
+              "value": "~92 million",
+              "detail": "UN WPP 2024 estimate"
+            },
+            {
+              "label": "Turkey",
+              "value": "~87 million",
+              "detail": "UN WPP 2024 estimate"
+            },
+            {
+              "label": "Germany",
+              "value": "~84 million",
+              "detail": "UN WPP 2024 estimate"
+            },
+            {
+              "label": "Thailand",
+              "value": "~72 million",
+              "detail": "UN WPP 2024 estimate"
+            },
+            {
+              "label": "France",
+              "value": "~67–69 million",
+              "detail": "Depending on overseas territories"
+            }
+          ],
           "durationSeconds": 120,
           "answer": "Iran, Turkey, Germany, Thailand, France.",
           "accept": [],
@@ -212,6 +255,33 @@
             "1,000 m single kayak",
             "1,000 m speed skating",
             "4,000 m track cycling (team pursuit)"
+          ],
+          "ranking": [
+            {
+              "label": "1,000 m speed skating",
+              "value": "1:05.37",
+              "detail": "Jordan Stolz, 2024"
+            },
+            {
+              "label": "800 m run",
+              "value": "1:40.91",
+              "detail": "David Rudisha, 2012"
+            },
+            {
+              "label": "200 m breaststroke swimming",
+              "value": "2:04.83",
+              "detail": "Shin Ohashi, 2026"
+            },
+            {
+              "label": "1,000 m single kayak",
+              "value": "3:20.643",
+              "detail": "Bálint Kopasz, 2021 · world best"
+            },
+            {
+              "label": "4,000 m track cycling (team pursuit)",
+              "value": "3:40.730",
+              "detail": "Australia, Paris 2024"
+            }
           ],
           "durationSeconds": 120,
           "answer": "1,000 m speed skating, 800 m run, 200 m breaststroke swimming, 1,000 m single kayak, 4,000 m track cycling (team pursuit).",
@@ -253,6 +323,33 @@
             "Middle-earth (Lord of the Rings & The Hobbit)",
             "Star Wars",
             "Wizarding World (Harry Potter & Fantastic Beasts)"
+          ],
+          "ranking": [
+            {
+              "label": "Star Wars",
+              "value": "~$10.7 billion",
+              "detail": "13 theatrical films"
+            },
+            {
+              "label": "Wizarding World (Harry Potter & Fantastic Beasts)",
+              "value": "~$9.6 billion",
+              "detail": "11 theatrical films"
+            },
+            {
+              "label": "James Bond",
+              "value": "~$7.8 billion",
+              "detail": "25–27 theatrical films"
+            },
+            {
+              "label": "Fast & Furious",
+              "value": "~$7.3 billion",
+              "detail": "11 theatrical films"
+            },
+            {
+              "label": "Middle-earth (Lord of the Rings & The Hobbit)",
+              "value": "~$5.9 billion",
+              "detail": "8 theatrical films"
+            }
           ],
           "durationSeconds": 120,
           "answer": "Star Wars, Wizarding World, James Bond, Fast & Furious, Middle-earth.",
@@ -308,7 +405,15 @@
               "url": "https://diesel.com/en-us/search-show?cgid=diesel-whatsnew-brand"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-diesel.jpg",
+            "alt": "Historic monochrome portrait of engineer Rudolf Diesel.",
+            "credit": "Unknown photographer, public domain",
+            "url": "https://commons.wikimedia.org/wiki/File:Rudolf_Diesel.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 13,
@@ -348,7 +453,15 @@
               "url": "https://giwmscdnone.gov.np/media/app/public/62/posts/1699176535_82.pdf#page=4"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-nepal-flag.png",
+            "alt": "The double-pennant national flag of Nepal in crimson red with a blue border and white sun and moon emblems.",
+            "credit": "Pumbaa80 & Achim1999, public domain",
+            "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Rendered to PNG for projection."
+          }
         },
         {
           "id": 15,
@@ -386,7 +499,15 @@
               "url": "https://www.cai.cam.ac.uk/news/caian-coffee-pot-and-webcam-award-winning-combination"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-coffee-pot.png",
+            "alt": "Original grayscale XCoffee webcam window showing the Trojan Room coffee pot at the University of Cambridge.",
+            "credit": "Quentin Stafford-Fraser, CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Trojan_Room_coffee_pot_xcoffee.png",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Unmodified archive image."
+          }
         },
         {
           "id": 17,
@@ -440,7 +561,15 @@
               "url": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-lego-wheel.jpg",
+            "alt": "Close-up of a classic red LEGO wheel fitted with a tiny black solid-rubber tyre.",
+            "credit": "Stilfehler, CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lego_Wheel.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 20,
@@ -522,7 +651,15 @@
               "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-trafalgar-tree.jpg",
+            "alt": "The illuminated Norwegian spruce Christmas tree in London’s Trafalgar Square reflected in a fountain at night.",
+            "credit": "Tony Hisgett, CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square_Christmas_Tree_(6478506541).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 24,
@@ -538,7 +675,15 @@
               "url": "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "answerImage": {
+            "file": "images/answer-sydney-opera.jpg",
+            "alt": "The iconic white spherical roof shells of the Sydney Opera House on Sydney Harbour.",
+            "credit": "Roybb95, CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Sails.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Resized for projection."
+          }
         },
         {
           "id": 25,

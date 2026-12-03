@@ -44,13 +44,24 @@ quiz.rounds.forEach((round, index) => {
         `Invalid ranking items on question ${id}`)
       }
     }
+    if (question.ranking !== undefined) {
+      require(Array.isArray(question.items) && Array.isArray(question.ranking) &&
+        question.ranking.length === question.items.length &&
+        question.ranking.every(entry => entry && typeof entry.label === 'string' && entry.label.trim() &&
+          typeof entry.value === 'string' && entry.value.trim()) &&
+        new Set(question.ranking.map(entry => entry.label)).size === question.items.length &&
+        question.ranking.every(entry => question.items.includes(entry.label)),
+      `Invalid ranked answer facts on question ${id}`)
+    }
     require(question.sources.length && question.sources.every(source =>
       source.label && new URL(source.url).protocol === 'https:'), `Missing source on question ${id}`)
-    if (question.image) {
-      const { file, alt, credit, url, licenseUrl, changes } = question.image
-      require(file.startsWith('images/') && !file.includes('..') &&
-        alt && credit && url && licenseUrl && changes &&
-        statSync(new URL('../public/' + file, import.meta.url)).size > 0, `Invalid image on question ${id}`)
+    for (const key of ['image', 'answerImage']) {
+      if (question[key]) {
+        const { file, alt, credit, url, licenseUrl, changes } = question[key]
+        require(file.startsWith('images/') && !file.includes('..') &&
+          alt && credit && url && licenseUrl && changes &&
+          statSync(new URL('../public/' + file, import.meta.url)).size > 0, `Invalid ${key} on question ${id}`)
+      }
     }
   })
 })

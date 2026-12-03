@@ -22,7 +22,7 @@ For the event, build once before going offline. The preview server serves the bu
 2. Open **Fullscreen**, then select an envelope. Press **Space** or click **Start** when the teams have read the question.
 3. Press **Space** again to pause or resume, **R** to restart the minute, or **Esc** to close the question. Closing early leaves an unopened envelope eligible to play again.
 4. When time runs out, the envelope closes and is marked complete. Completed envelopes can still be reopened. Progress is saved in this browser for this URL. **Reset progress** clears it after confirmation.
-5. Open **Answer review** when ready to score. Expand individual questions to see answers, accepted alternatives, explanations, and source links.
+5. Open **Answer slides** to present the answers and facts full-screen to the room (`Space` / `→` to reveal and advance, `←` to go back, `A` to toggle an answer, `Esc` to exit), or open **Answer review** for a collapsible quizmaster sheet with source links.
 
 Each correct answer is worth one point. Questions 8–10 are ranking questions with two minutes on the clock; award one point for the exact full order. For Question 18, give one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 25).
 

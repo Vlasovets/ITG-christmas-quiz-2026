@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 
 const data = JSON.parse(readFileSync(new URL('./data/quiz.json', import.meta.url), 'utf8'))
 const images = data.rounds.flatMap(round => round.questions.flatMap(question =>
-  question.image ? [question.image.file] : []))
+  [question.image?.file, question.answerImage?.file].filter(Boolean)))
 
 export default defineConfig({
   base: './',

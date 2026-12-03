@@ -1,8 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties, MouseEvent } from 'react'
+import type { CSSProperties, MouseEvent, RefObject } from 'react'
 import { createRoot } from 'react-dom/client'
 import quizData from '../data/quiz.json'
 import './styles.css'
+
+type RankedFact = {
+  label: string
+  value: string
+  detail?: string
+}
 
 type Question = {
   id: number
@@ -11,13 +17,22 @@ type Question = {
   accept: string[]
   explanation: string
   note?: string
+  scoring: string
   sources: { label: string; url: string }[]
   choices?: Record<'A' | 'B' | 'C' | 'D', string>
   correctChoice?: string
   items?: string[]
+  ranking?: RankedFact[]
   durationSeconds?: number
   image?: { file: string; alt: string; url: string; credit: string; licenseUrl: string; changes: string }
+  answerImage?: { file: string; alt: string; url: string; credit: string; licenseUrl: string; changes: string }
 }
+type View = 'calendar' | 'slides' | 'review'
+type Slide =
+  | { kind: 'title' }
+  | { kind: 'round'; roundIndex: number; name: string; startId: number; endId: number; count: number }
+  | { kind: 'question'; roundIndex: number; roundName: string; question: Question }
+  | { kind: 'outro' }
 type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'; deadline: number }
 
 const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
@@ -86,10 +101,18 @@ function Photo({ image }: { image: NonNullable<Question['image']> }) {
   return <img src={import.meta.env.BASE_URL + image.file} alt={image.alt} />
 }
 
-function Choices({ choices }: { choices: NonNullable<Question['choices']> }) {
+function Choices({ choices, correctChoice }: { choices: NonNullable<Question['choices']>; correctChoice?: string }) {
   return (
-    <ol className="question-choices" type="A" aria-label="Answer choices">
-      {Object.entries(choices).map(([letter, choice]) => <li key={letter}>{choice}</li>)}
+    <ol className={`question-choices ${correctChoice ? 'question-choices--revealed' : ''}`} type="A" aria-label="Answer choices">
+      {Object.entries(choices).map(([letter, choice]) => {
+        const isCorrect = correctChoice === letter
+        return (
+          <li key={letter} className={correctChoice ? (isCorrect ? 'choice--correct' : 'choice--dim') : undefined}>
+            <span>{choice}</span>
+            {isCorrect && <span className="choice-check" aria-label="Correct answer">✓</span>}
+          </li>
+        )
+      })}
     </ol>
   )
 }
@@ -99,6 +122,23 @@ function RankingItems({ items }: { items: NonNullable<Question['items']> }) {
     <ul className="question-items" aria-label="Items to rank">
       {items.map(item => <li key={item}>{item}</li>)}
     </ul>
+  )
+}
+
+function RankedList({ ranking }: { ranking: RankedFact[] }) {
+  return (
+    <ol className="ranked-list" aria-label="Correct ranking with facts">
+      {ranking.map((entry, idx) => (
+        <li key={entry.label} className="ranked-row">
+          <span className="ranked-pos">{idx + 1}</span>
+          <span className="ranked-main">
+            <strong>{entry.label}</strong>
+            {entry.detail && <span className="ranked-detail">{entry.detail}</span>}
+          </span>
+          <span className="ranked-value">{entry.value}</span>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -239,6 +279,237 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
   )
 }
 
+function AnswerSlides({ onExit }: { onExit: () => void }) {
+  const slides: Slide[] = [{ kind: 'title' }]
+  const roundSlideIndices: number[] = []
+  quiz.rounds.forEach((round, roundIndex) => {
+    roundSlideIndices.push(slides.length)
+    slides.push({
+      kind: 'round',
+      roundIndex,
+      name: round.name,
+      startId: round.questions[0].id,
+      endId: round.questions[round.questions.length - 1].id,
+      count: round.questions.length,
+    })
+    round.questions.forEach(question => {
+      slides.push({ kind: 'question', roundIndex, roundName: round.name, question })
+    })
+  })
+  slides.push({ kind: 'outro' })
+
+  const [index, setIndex] = useState(0)
+  const [revealed, setRevealed] = useState(false)
+  const slide = slides[index]
+
+  function advance() {
+    if (slide.kind === 'question' && !revealed) {
+      setRevealed(true)
+    } else if (index < slides.length - 1) {
+      setIndex(i => i + 1)
+      setRevealed(false)
+    }
+  }
+
+  function retreat() {
+    if (index > 0) {
+      const prev = slides[index - 1]
+      setIndex(i => i - 1)
+      setRevealed(prev.kind === 'question')
+    }
+  }
+
+  function jumpTo(target: number) {
+    setIndex(target)
+    setRevealed(false)
+  }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      const target = event.target as HTMLElement | null
+      const onButton = target?.tagName === 'BUTTON' || target?.tagName === 'A'
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onExit()
+      } else if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+        event.preventDefault()
+        advance()
+      } else if ((event.code === 'Space' || event.key === 'Enter') && !onButton) {
+        event.preventDefault()
+        advance()
+      } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+        event.preventDefault()
+        retreat()
+      } else if (event.key.toLowerCase() === 'a' && slide.kind === 'question') {
+        event.preventDefault()
+        setRevealed(r => !r)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
+
+  const activeRound = slide.kind === 'round' || slide.kind === 'question' ? slide.roundIndex : -1
+  const kindBadge = slide.kind === 'question'
+    ? slide.question.choices ? 'Multiple choice'
+      : slide.question.items ? 'Ranking · 2 min'
+      : slide.question.scoring === 'closest' ? 'Closest guess'
+      : 'Open-ended'
+    : ''
+
+  return (
+    <main className="slides" id="main">
+      <div className="slide-stage">
+        {slide.kind === 'title' && (
+          <section className="slide-cover">
+            <div className="ornament" aria-hidden="true"><span />✦<span /></div>
+            <p className="slide-eyebrow">Answer Reveal &amp; Facts</p>
+            <h1>{quiz.title}</h1>
+            <p className="slide-lead">{questionCount} questions across three rounds · Step through each question and reveal the answer with facts</p>
+            <div className="slide-cover-actions">
+              <button type="button" className="slide-cta" onClick={advance}>Start answer slides <kbd>Space</kbd></button>
+            </div>
+            <p className="slide-keys">Use <kbd>Space</kbd> or <kbd>→</kbd> to reveal &amp; advance · <kbd>←</kbd> to go back · <kbd>A</kbd> to toggle answer · <kbd>Esc</kbd> to exit</p>
+          </section>
+        )}
+
+        {slide.kind === 'round' && (
+          <section className={`slide-cover tone-${slide.roundIndex}`}>
+            <div className="ornament" aria-hidden="true"><span />✦<span /></div>
+            <p className="slide-eyebrow">Round {roundNumbers[slide.roundIndex]}</p>
+            <h1>{slide.name}</h1>
+            <p className="slide-lead">
+              Questions {slide.startId}–{slide.endId} · {slide.count} questions
+              {slide.roundIndex === 0 ? ' · Multiple choice & rankings' : ' · Open-ended'}
+            </p>
+            <div className="slide-cover-actions">
+              <button type="button" className="slide-cta" onClick={advance}>Begin Round {roundNumbers[slide.roundIndex]} <kbd>→</kbd></button>
+            </div>
+          </section>
+        )}
+
+        {slide.kind === 'outro' && (
+          <section className="slide-cover">
+            <div className="ornament" aria-hidden="true"><span />✦<span /></div>
+            <p className="slide-eyebrow">All {questionCount} Answers Revealed</p>
+            <h1>Time to tally scores!</h1>
+            <p className="slide-lead">Maximum score: {questionCount} points · One point per correct answer</p>
+            <div className="slide-cover-actions">
+              <button type="button" className="slide-cta" onClick={onExit}>Back to calendar</button>
+              <button type="button" className="slide-secondary" onClick={() => jumpTo(0)}>Restart slides</button>
+            </div>
+          </section>
+        )}
+
+        {slide.kind === 'question' && (() => {
+          const slideImage = slide.question.image ?? (revealed ? slide.question.answerImage : undefined)
+          return (
+          <article className={`slide-card tone-${slide.roundIndex} ${slideImage ? 'slide-card--visual' : ''} ${revealed ? 'slide-card--revealed' : ''}`}>
+            <header className="card-header">
+              <span>Round {roundNumbers[slide.roundIndex]} · {slide.roundName} <span className="card-divider">/</span> Question {slide.question.id}</span>
+              <span className="slide-badge">{kindBadge}</span>
+            </header>
+
+            <div className="slide-body">
+              {slideImage && (
+                <figure className="slide-photo" key={slideImage.file}>
+                  <Photo image={slideImage} />
+                  {revealed && <figcaption>{slideImage.credit}</figcaption>}
+                </figure>
+              )}
+
+              <div className="slide-main">
+                <h2 className={`slide-prompt ${revealed ? 'slide-prompt--compact' : ''} ${slide.question.prompt.length > 190 ? 'slide-prompt--long' : ''}`}>
+                  {slide.question.prompt}
+                </h2>
+
+                {slide.question.choices && (
+                  <Choices choices={slide.question.choices} correctChoice={revealed ? slide.question.correctChoice : undefined} />
+                )}
+
+                {slide.question.items && !revealed && (
+                  <RankingItems items={slide.question.items} />
+                )}
+
+                {revealed ? (
+                  <div className="slide-reveal">
+                    {slide.question.ranking ? (
+                      <RankedList ranking={slide.question.ranking} />
+                    ) : (
+                      <div className="slide-answer-block">
+                        <span className="slide-answer-label">Answer</span>
+                        <p className="slide-answer">
+                          {slide.question.correctChoice && `${slide.question.correctChoice}. `}
+                          {slide.question.answer}
+                        </p>
+                        {slide.question.accept.length > 0 && (
+                          <p className="slide-accept"><strong>Also accept:</strong> {slide.question.accept.join(' · ')}</p>
+                        )}
+                      </div>
+                    )}
+
+                    {!slide.question.ranking && (
+                      <p className="slide-fact">{slide.question.explanation}</p>
+                    )}
+
+                    {slide.question.note && (
+                      <p className="slide-note">{slide.question.note}</p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="slide-prompt-hint">
+                    <button type="button" className="paper-button primary" onClick={() => setRevealed(true)}>
+                      Reveal answer &amp; facts <kbd>Space</kbd>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </article>
+          )
+        })()}
+      </div>
+
+      <footer className="slides-bar">
+        <div className="slides-jumps" role="navigation" aria-label="Jump to section">
+          <button type="button" className={`jump-button ${slide.kind === 'title' ? 'is-active' : ''}`} onClick={() => jumpTo(0)}>Intro</button>
+          {quiz.rounds.map((round, rIdx) => (
+            <button
+              key={round.name}
+              type="button"
+              className={`jump-button ${activeRound === rIdx ? 'is-active' : ''}`}
+              onClick={() => jumpTo(roundSlideIndices[rIdx])}
+            >
+              Round {roundNumbers[rIdx]}
+            </button>
+          ))}
+        </div>
+
+        <p className="slides-counter" aria-live="polite">
+          {slide.kind === 'question'
+            ? `Question ${slide.question.id} of ${questionCount}`
+            : slide.kind === 'round'
+              ? `Round ${roundNumbers[slide.roundIndex]}`
+              : slide.kind === 'title' ? 'Intro' : 'Finish'}
+        </p>
+
+        <div className="slides-nav">
+          <button type="button" className="slide-nav-btn" onClick={retreat} disabled={index === 0}>← Prev</button>
+          {slide.kind === 'question' && (
+            <button type="button" className="slide-nav-btn" onClick={() => setRevealed(r => !r)}>
+              {revealed ? 'Hide' : 'Reveal'} <kbd>A</kbd>
+            </button>
+          )}
+          <button type="button" className="slide-nav-btn slide-nav-btn--primary" onClick={advance} disabled={index === slides.length - 1}>
+            {slide.kind === 'question' && !revealed ? 'Reveal' : 'Next →'}
+          </button>
+        </div>
+      </footer>
+    </main>
+  )
+}
+
 function Review() {
   return (
     <main className="review" id="main">
@@ -251,17 +522,20 @@ function Review() {
               <summary><span className="review-number">{question.id}</span><span>{question.prompt}</span></summary>
               <div className="review-body">
                 {question.choices && <Choices choices={question.choices} />}
-                {question.items && <RankingItems items={question.items} />}
+                {question.ranking ? <RankedList ranking={question.ranking} /> : question.items && <RankingItems items={question.items} />}
                 <p className="answer">{question.correctChoice && `${question.correctChoice}. `}{question.answer}</p>
                 {question.accept.length > 0 && <p><strong>Also accept</strong> · {question.accept.join(' / ')}</p>}
                 <p>{question.explanation}</p>
                 {question.note && <p className="scoring-note">{question.note}</p>}
-                {question.image && (
-                  <figure>
-                    <Photo image={question.image} />
-                    <figcaption><a href={question.image.url} target="_blank" rel="noreferrer">{question.image.credit}</a> · <a href={question.image.licenseUrl} target="_blank" rel="noreferrer">Usage terms</a> · {question.image.changes}</figcaption>
-                  </figure>
-                )}
+                {(question.image ?? question.answerImage) && (() => {
+                  const media = (question.image ?? question.answerImage)!
+                  return (
+                    <figure>
+                      <Photo image={media} />
+                      <figcaption><a href={media.url} target="_blank" rel="noreferrer">{media.credit}</a> · <a href={media.licenseUrl} target="_blank" rel="noreferrer">Usage terms</a> · {media.changes}</figcaption>
+                    </figure>
+                  )
+                })()}
                 <ul className="sources">
                   {question.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}
                 </ul>
@@ -276,11 +550,12 @@ function Review() {
 
 function App() {
   const [completed, setCompleted] = useState(readProgress)
-  const [review, setReview] = useState(false)
+  const [view, setView] = useState<View>('calendar')
   const [fullscreen, setFullscreen] = useState(Boolean(document.fullscreenElement))
   const [notice, setNotice] = useState('')
   const [selection, setSelection] = useState<{ question: Question; round: number; origin: DOMRect }>()
   const trigger = useRef<HTMLButtonElement>(null)
+  const slidesToggle = useRef<HTMLButtonElement>(null)
   const reviewToggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -316,19 +591,22 @@ function App() {
     }
   }
 
-  function toggleReview() {
-    setReview(!review)
+  function switchView(next: View, focusRef?: RefObject<HTMLButtonElement | null>) {
+    setView(current => current === next ? 'calendar' : next)
     window.scrollTo(0, 0)
-    reviewToggle.current?.focus({ preventScroll: true })
+    focusRef?.current?.focus({ preventScroll: true })
   }
 
   return (
-    <div className="app">
+    <div className={`app ${view === 'slides' ? 'app--slides' : ''}`}>
       <header className="top-bar">
         <p className="wordmark"><span aria-hidden="true">✦</span> EML <span className="brand-rule" /> Christmas 2027</p>
         <nav aria-label="Quizmaster controls">
-          <button type="button" className="nav-button" onClick={toggleReview} ref={reviewToggle}>
-            {review ? 'Back to calendar' : 'Answer review'}
+          <button type="button" className={`nav-button ${view === 'slides' ? 'is-active' : ''}`} onClick={() => switchView('slides', slidesToggle)} ref={slidesToggle}>
+            {view === 'slides' ? 'Back to calendar' : 'Answer slides'}
+          </button>
+          <button type="button" className={`nav-button ${view === 'review' ? 'is-active' : ''}`} onClick={() => switchView('review', reviewToggle)} ref={reviewToggle}>
+            {view === 'review' ? 'Back to calendar' : 'Answer review'}
           </button>
           <button type="button" className="nav-button" onClick={toggleFullscreen}>
             <span className="fullscreen-icon" aria-hidden="true">{fullscreen ? '⊟' : '⛶'}</span> {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
@@ -336,7 +614,7 @@ function App() {
         </nav>
       </header>
 
-      {review ? <Review /> : (
+      {view === 'slides' ? <AnswerSlides onExit={() => setView('calendar')} /> : view === 'review' ? <Review /> : (
         <main className="calendar" id="main">
           <div className="hero">
             <div className="ornament" aria-hidden="true"><span />✦<span /></div>
@@ -371,12 +649,14 @@ function App() {
         </main>
       )}
 
-      <footer className="bottom-bar">
-        <p className="progress" aria-live="polite"><span aria-hidden="true" />{completed.length} of {questionCount} completed</p>
-        <button type="button" className="reset-button" onClick={() => {
-          if (window.confirm(`Reset quiz progress? All ${questionCount} envelopes will be marked unopened.`)) save([])
-        }}>Reset progress</button>
-      </footer>
+      {view !== 'slides' && (
+        <footer className="bottom-bar">
+          <p className="progress" aria-live="polite"><span aria-hidden="true" />{completed.length} of {questionCount} completed</p>
+          <button type="button" className="reset-button" onClick={() => {
+            if (window.confirm(`Reset quiz progress? All ${questionCount} envelopes will be marked unopened.`)) save([])
+          }}>Reset progress</button>
+        </footer>
+      )}
       {notice && <p className="notice" role="status">{notice}</p>}
 
       {selection && (
