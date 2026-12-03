@@ -217,8 +217,12 @@
           "prompt": "In Jürgen Schmidhuber’s published account of influential AI, which technology did he NOT trace back to work from his labs?",
           "answer": "Generative diffusion models.",
           "accept": [],
-          "explanation": "Schmidhuber credits his labs with LSTMs and traces neural-network distillation to his 1991 work. He also argues that GANs build on his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
+          "explanation": "Schmidhuber links linear self-attention to his 1991 fast-weight work and also traces neural-network distillation to 1991. He argues that GANs build on his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
           "sources": [
+            {
+              "label": "Schmidhuber, Who invented Transformer neural networks?",
+              "url": "https://people.idsia.ch/~juergen/who-invented-transformer-neural-networks.html"
+            },
             {
               "label": "Schmidhuber, Who invented knowledge distillation with neural networks?",
               "url": "https://people.idsia.ch/~juergen/who-invented-knowledge-distillation-with-neural-networks.html"
@@ -233,9 +237,9 @@
             }
           ],
           "scoring": "exact",
-          "note": "Score this against Schmidhuber’s published account. The GAN connection is his priority claim. Goodfellow and collaborators published the GAN formulation in 2014.",
+          "note": "Score this against Schmidhuber’s published accounts. His attention claim refers to a particular form of linear self-attention. Goodfellow and collaborators published the GAN formulation in 2014.",
           "choices": {
-            "A": "Long short-term memory (LSTM)",
+            "A": "Attention mechanisms",
             "B": "Distillation",
             "C": "GANs",
             "D": "Generative diffusion models"
