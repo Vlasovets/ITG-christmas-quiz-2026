@@ -6,10 +6,13 @@ function require(condition, message) {
 }
 
 require(quiz.rounds.length === 3, 'Expected exactly three rounds')
+const expectedRoundSizes = [7, 8, 7]
+let id = 0
 quiz.rounds.forEach((round, index) => {
-  require(round.name && round.questions.length === 10, 'Each named round requires ten questions')
-  round.questions.forEach((question, offset) => {
-    const id = index * 10 + offset + 1
+  const expectedSize = expectedRoundSizes[index]
+  require(round.name && round.questions.length === expectedSize, `Round ${index + 1} requires ${expectedSize} questions`)
+  round.questions.forEach(question => {
+    id += 1
     require(question.id === id, `Expected question ${id}`)
     require(question.prompt && question.answer && question.explanation, `Missing copy on question ${id}`)
     require(Array.isArray(question.accept), `Missing accepted-alternatives array on question ${id}`)
@@ -35,4 +38,4 @@ quiz.rounds.forEach((round, index) => {
     }
   })
 })
-console.log('Validated 30 questions, sources, scoring, and local images.')
+console.log(`Validated ${id} questions, sources, scoring, and local images.`)

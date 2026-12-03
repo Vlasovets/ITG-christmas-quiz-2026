@@ -6,11 +6,11 @@
 \setlength{\parindent}{0pt}
 \newcommand{\field}[1]{%
   \noindent\makebox[7mm][r]{#1.}\hspace{3mm}%
-  \rule{\dimexpr\linewidth-10mm\relax}{0.3pt}\rule[-1.3mm]{0pt}{5.85mm}\par
+  \rule{\dimexpr\linewidth-10mm\relax}{0.3pt}\rule[-1.3mm]{0pt}{8mm}\par
 }
-\newcommand{\roundheading}[2]{%
+\newcommand{\roundheading}[3]{%
   \vspace{3.1mm}\noindent{\large\bfseries Round #1}\quad #2\hfill
-  \textbf{Score} \rule{10mm}{0.3pt}\,/\,10\par\vspace{0.25mm}
+  \textbf{Score} \rule{10mm}{0.3pt}\,/\,#3\par\vspace{0.25mm}
 }
 \begin{document}
 \begin{center}
@@ -23,12 +23,12 @@
 \textbf{Team members}\enspace\hrulefill\par\vspace{2.2mm}
 \hrulefill\par\vspace{2.2mm}
 {\small Write one letter per question in Round I and one answer per question in Rounds II and III.}\par
-\roundheading{I}{Christmas Table}
-\field{1}\field{2}\field{3}\field{4}\field{5}\field{6}\field{7}\field{8}\field{9}\field{10}
-\roundheading{II}{Lab After Hours}
-\field{11}\field{12}\field{13}\field{14}\field{15}\field{16}\field{17}\field{18}\field{19}\field{20}
-\roundheading{III}{The Long Winter Night}
-\field{21}\field{22}\field{23}\field{24}\field{25}\field{26}\field{27}\field{28}\field{29}\field{30}
+\roundheading{I}{Christmas Table}{7}
+\field{1}\field{2}\field{3}\field{4}\field{5}\field{6}\field{7}
+\roundheading{II}{Lab After Hours}{8}
+\field{8}\field{9}\field{10}\field{11}\field{12}\field{13}\field{14}\field{15}
+\roundheading{III}{The Long Winter Night}{7}
+\field{16}\field{17}\field{18}\field{19}\field{20}\field{21}\field{22}
 \vfill
-\hfill\textbf{Total score}\enspace\rule{15mm}{0.3pt}\,/\,30
+\hfill\textbf{Total score}\enspace\rule{15mm}{0.3pt}\,/\,22
 \end{document}

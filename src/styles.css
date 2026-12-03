@@ -101,7 +101,7 @@ button:disabled { cursor: default; }
 .tone-0 { --paper: #d9c29a; --light: #f4e3bf; --shadow: #ab9067; --wax: #833b41; --wax-rim: #b36664; }
 .tone-1 { --paper: #85464b; --light: #a66160; --shadow: #482733; --wax: #622637; --wax-rim: #c17974; }
 .tone-2 { --paper: #557267; --light: #739185; --shadow: #2f4d43; --wax: #324e42; --wax-rim: #8c9d77; }
-.envelopes { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(7px, 1.08vw, 20px); }
+.envelopes { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: clamp(7px, 1.08vw, 20px); }
 .envelope-button {
   position: relative;
   padding: 0;
@@ -367,7 +367,7 @@ kbd { font: inherit; font-size: .75em; margin-left: .3em; padding: 2px 4px; bord
 .scoring-note { color: #eed1a1; }
 
 @media (max-width: 950px) {
-  .envelopes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+  .envelopes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
   .envelope-seal { font-size: clamp(1.28rem, 3.2vw, 2.35rem); }
   .question-card { width: 94vw; }
 }

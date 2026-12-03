@@ -57,30 +57,6 @@
         },
         {
           "id": 3,
-          "prompt": "Before Mario had a single extra life, what did Nintendo make when it was founded in Kyoto in 1889?",
-          "answer": "Playing cards.",
-          "accept": [
-            "Hanafuda",
-            "Flower cards"
-          ],
-          "explanation": "Nintendo started out making hanafuda, Japanese playing cards decorated with flowers and other seasonal motifs.",
-          "sources": [
-            {
-              "label": "Nintendo company history",
-              "url": "https://www.nintendo.com/de-de/Unternehmen/Unternehmen-625946.html"
-            }
-          ],
-          "scoring": "exact",
-          "choices": {
-            "A": "Playing cards",
-            "B": "Clocks",
-            "C": "Mechanical toys",
-            "D": "Musical instruments"
-          },
-          "correctChoice": "A"
-        },
-        {
-          "id": 4,
           "prompt": "What does YOLO stand for in the context of machine learning?",
           "answer": "You Only Look Once.",
           "accept": [],
@@ -101,7 +77,7 @@
           "correctChoice": "C"
         },
         {
-          "id": 5,
+          "id": 4,
           "prompt": "Which artist designed the daisy-shaped Chupa Chups logo in 1969?",
           "answer": "Salvador Dalí.",
           "accept": [
@@ -125,53 +101,7 @@
           "correctChoice": "B"
         },
         {
-          "id": 6,
-          "prompt": "What is Scrooge’s first name in Charles Dickens’s A Christmas Carol?",
-          "answer": "Ebenezer.",
-          "accept": [
-            "Ebenezer Scrooge"
-          ],
-          "explanation": "Ebenezer Scrooge is the miser who is visited by three Christmas spirits after a warning from his former business partner, Jacob Marley.",
-          "sources": [
-            {
-              "label": "Charles Dickens, A Christmas Carol, Project Gutenberg",
-              "url": "https://www.gutenberg.org/ebooks/19337"
-            }
-          ],
-          "scoring": "exact",
-          "choices": {
-            "A": "Edward",
-            "B": "Edmund",
-            "C": "Ebenezer",
-            "D": "Ezekiel"
-          },
-          "correctChoice": "C"
-        },
-        {
-          "id": 7,
-          "prompt": "What is the maximum number of pieces you can make with three straight cuts through a flat pizza, without moving or stacking the pieces?",
-          "answer": "Seven.",
-          "accept": [
-            "7"
-          ],
-          "explanation": "Arrange the cuts so that each meets every earlier cut inside the pizza, with no three cuts crossing in the same spot. They add one, two and three pieces to the original pizza.",
-          "sources": [
-            {
-              "label": "MathWorld, circle division by lines",
-              "url": "https://mathworld.wolfram.com/CircleDivisionbyLines.html"
-            }
-          ],
-          "scoring": "exact",
-          "choices": {
-            "A": "Six",
-            "B": "Eight",
-            "C": "Seven",
-            "D": "Nine"
-          },
-          "correctChoice": "C"
-        },
-        {
-          "id": 8,
+          "id": 5,
           "prompt": "Which country has the most time zones?",
           "answer": "France.",
           "accept": [],
@@ -192,7 +122,7 @@
           "correctChoice": "C"
         },
         {
-          "id": 9,
+          "id": 6,
           "prompt": "How many islands did Statistics Sweden count in its 2013 inventory?",
           "answer": "267,570.",
           "accept": [],
@@ -213,7 +143,7 @@
           "correctChoice": "D"
         },
         {
-          "id": 10,
+          "id": 7,
           "prompt": "In Jürgen Schmidhuber’s published account of influential AI, which technology did he NOT trace back to work from his labs?",
           "answer": "Generative diffusion models.",
           "accept": [],
@@ -252,7 +182,7 @@
       "name": "Lab After Hours",
       "questions": [
         {
-          "id": 11,
+          "id": 8,
           "prompt": "How many hearts does an octopus have?",
           "answer": "Three.",
           "accept": [
@@ -268,7 +198,7 @@
           "scoring": "exact"
         },
         {
-          "id": 12,
+          "id": 9,
           "prompt": "You can spot the surname of this former TUM student on fuel pumps and above the doors of jeans shops. What was his surname?",
           "answer": "Diesel.",
           "accept": [
@@ -288,7 +218,7 @@
           "scoring": "exact"
         },
         {
-          "id": 13,
+          "id": 10,
           "prompt": "Where is this building?",
           "answer": "Cambridge, Massachusetts.",
           "accept": [
@@ -314,7 +244,7 @@
           }
         },
         {
-          "id": 14,
+          "id": 11,
           "prompt": "Which country has the only national flag with a shape other than a rectangle or a square?",
           "answer": "Nepal.",
           "accept": [],
@@ -328,7 +258,7 @@
           "scoring": "exact"
         },
         {
-          "id": 15,
+          "id": 12,
           "prompt": "This Bavarian invention helped make portable digital music possible. What was it?",
           "answer": "MP3.",
           "accept": [
@@ -345,24 +275,7 @@
           "scoring": "exact"
         },
         {
-          "id": 16,
-          "prompt": "In 1938 a chemist opened a gas cylinder and found a slippery white powder. That surprise would eventually make fried eggs easier to flip. What name is the material sold under?",
-          "answer": "Teflon.",
-          "accept": [
-            "PTFE",
-            "Polytetrafluoroethylene"
-          ],
-          "explanation": "Roy Plunkett accidentally discovered PTFE when a gas polymerised in its cylinder. The resulting material became famous as the nonstick coating sold under the Teflon name.",
-          "sources": [
-            {
-              "label": "Science History Institute, Roy J. Plunkett",
-              "url": "https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/"
-            }
-          ],
-          "scoring": "exact"
-        },
-        {
-          "id": 17,
+          "id": 13,
           "prompt": "In 1993, what is widely credited as the world’s first webcam began sending images from a lab at the University of Cambridge. What was it pointed at?",
           "answer": "A coffee pot.",
           "accept": [
@@ -383,7 +296,7 @@
           "scoring": "exact"
         },
         {
-          "id": 18,
+          "id": 14,
           "prompt": "Karel Čapek’s play R.U.R. gave us an enduring word for artificial workers. It came from a Czech word for compulsory labour. What is it?",
           "answer": "Robot.",
           "accept": [
@@ -399,7 +312,7 @@
           "scoring": "exact"
         },
         {
-          "id": 19,
+          "id": 15,
           "prompt": "According to TUM’s own 2026 tally, how many of its scientists and alumni had received a Nobel Prize? The closest guess wins.",
           "answer": "Twenty.",
           "accept": [
@@ -414,25 +327,6 @@
           ],
           "scoring": "closest",
           "note": "Use absolute difference from 20. Give one point to each team tied for the smallest difference."
-        },
-        {
-          "id": 20,
-          "prompt": "How many minutes would a marathon of all three extended Lord of the Rings films take, using the listed runtimes of the extended cuts? The closest guess wins.",
-          "answer": "683 minutes (11 hours 23 minutes).",
-          "accept": [],
-          "explanation": "The listed extended cuts run 208, 223 and 252 minutes. Some releases count additional fan-club credits, so disc runtimes can differ.",
-          "sources": [
-            {
-              "label": "Trilogy runtime comparison, individual extended cuts",
-              "url": "https://fictionunits.com/converters/lotr-movie-runtimes/"
-            },
-            {
-              "label": "Film series runtime table and credits convention",
-              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)#Home_media"
-            }
-          ],
-          "scoring": "closest",
-          "note": "Use absolute difference from 683 minutes. Give one point to each team tied for the smallest difference."
         }
       ]
     },
@@ -440,7 +334,7 @@
       "name": "The Long Winter Night",
       "questions": [
         {
-          "id": 21,
+          "id": 16,
           "prompt": "Guinness recorded one company making about 381 million tyres in 2010. Which company was it?",
           "answer": "The LEGO Group.",
           "accept": [
@@ -456,21 +350,7 @@
           "scoring": "exact"
         },
         {
-          "id": 22,
-          "prompt": "A captain sailing in the Indian Ocean named an island for the day he encountered it in 1643. Which festive name stuck?",
-          "answer": "Christmas Island.",
-          "accept": [],
-          "explanation": "Captain William Mynors named it on Christmas Day. The island is now an Australian external territory.",
-          "sources": [
-            {
-              "label": "Australian government, Christmas Island history",
-              "url": "https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands/christmas-island/christmas-island-environment-and-heritage"
-            }
-          ],
-          "scoring": "exact"
-        },
-        {
-          "id": 23,
+          "id": 17,
           "prompt": "Every year on March 14, the Exploratorium in San Francisco celebrates an international holiday devoted to a particular ratio. Which ratio?",
           "answer": "The ratio of a circle’s circumference to its diameter (pi).",
           "accept": [
@@ -492,7 +372,7 @@
           "scoring": "exact"
         },
         {
-          "id": 24,
+          "id": 18,
           "prompt": "According to a quiz story set at a demographic research institute in Rostock, researchers laid out 10,000 identical-looking objects to model how long people live. The objects were put to work together and failed at different times. A small version could fit in the quizmaster’s pocket. What were they?",
           "answer": "Light bulbs.",
           "accept": [
@@ -510,7 +390,7 @@
           "note": "The source retells a quiz anecdote. Treat the 10,000-object demonstration as the premise of the puzzle."
         },
         {
-          "id": 25,
+          "id": 19,
           "prompt": "In 1654, Otto von Guericke had teams of horses pull in opposite directions on two copper hemispheres, as shown in this engraving. What kept the hemispheres together?",
           "answer": "Atmospheric pressure.",
           "accept": [
@@ -536,7 +416,7 @@
           }
         },
         {
-          "id": 26,
+          "id": 20,
           "prompt": "Since 1947, the Christmas tree in London’s Trafalgar Square has been a gift from one country, in thanks for Britain’s support during the Second World War. Which country?",
           "answer": "Norway.",
           "accept": [
@@ -552,7 +432,7 @@
           "scoring": "exact"
         },
         {
-          "id": 27,
+          "id": 21,
           "prompt": "The roof shells of the Sydney Opera House look different in size and shape, but Jørn Utzon found he could make all of them from sections of one simple three-dimensional form. What was that form?",
           "answer": "A sphere.",
           "accept": [
@@ -568,7 +448,7 @@
           "scoring": "exact"
         },
         {
-          "id": 28,
+          "id": 22,
           "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
           "answer": "The court and the marketplace.",
           "accept": [
@@ -588,57 +468,6 @@
           ],
           "scoring": "exact",
           "note": "Herodotus describes ten days of mourning with no public assemblies or elections for magistrates. The remark attributed to Xerxes comes from the quiz anecdote. Score the two institutions given in the answer."
-        },
-        {
-          "id": 29,
-          "prompt": "Recovered from a Greek shipwreck, these corroded bronze fragments contain gears and inscriptions. They belonged to a hand-operated device made long before telescopes. What kind of events was it built to calculate or predict?",
-          "answer": "Astronomical or calendar events, such as eclipses.",
-          "accept": [
-            "Eclipses",
-            "Movements or positions of the Sun, Moon or planets",
-            "Lunar phases",
-            "Calendar cycles"
-          ],
-          "explanation": "The Antikythera mechanism modelled cycles in the sky and represented calendar information. Surviving inscriptions and gearing give clues to its settings and displays.",
-          "sources": [
-            {
-              "label": "Hellenic Ministry of Culture, the Antikythera mechanism",
-              "url": "https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html"
-            }
-          ],
-          "scoring": "exact",
-          "image": {
-            "file": "images/photo-28.jpg",
-            "alt": "Corroded bronze fragments with traces of gears behind glass.",
-            "credit": "Therese Clutario, CC BY 2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Fragments_of_the_Antikythera_Mechanism.jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-            "changes": "Resized and re-encoded for projection."
-          }
-        },
-        {
-          "id": 30,
-          "prompt": "NASA put this cover on a record sent into space in 1977. The lines radiating from a point at bottom left give any finder our return address. What astronomical objects act as the landmarks?",
-          "answer": "Pulsars.",
-          "accept": [
-            "Pulsating neutron stars"
-          ],
-          "explanation": "The Voyager Golden Record cover locates the Sun using 14 pulsars. The diagram encodes their distinctive pulse periods so a finder can identify them.",
-          "sources": [
-            {
-              "label": "NASA, decoding the Golden Record cover",
-              "url": "https://science.nasa.gov/mission/voyager/golden-record-cover/"
-            }
-          ],
-          "scoring": "exact",
-          "image": {
-            "file": "images/photo-29.jpg",
-            "alt": "A circular gold plate engraved with diagrams and a pattern of rays at the lower left.",
-            "credit": "NASA / JPL, NASA media",
-            "url": "https://science.nasa.gov/image-detail/voyager-record-cover-446eb9/",
-            "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-            "changes": "Resized and re-encoded for projection."
-          }
         }
       ]
     }

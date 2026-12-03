@@ -33,24 +33,24 @@ ${question.accept.length ? tex`\noindent\textbf{Also accept.} ${text(question.ac
 ${question.note ? tex`\noindent\emph{${text(question.note)}}\par` : ''}
 {\small\noindent\textbf{Sources.} ${sources.join(' · ')}\par}
 \end{samepage}
-\vspace{4.5mm}
+\vspace{2.6mm}
 `
 }
 
-const pages = quiz.rounds.flatMap((round, index) =>
-  [round.questions.slice(0, 5), round.questions.slice(5)].map((questions, half) =>
-    tex`\section*{Round ${roman[index]} \quad ${text(round.name)}}%
+const pages = quiz.rounds.map(({ name, questions }, index) =>
+    tex`\section*{Round ${roman[index]} \quad ${text(name)}}%
 \noindent Questions ${questions[0].id}--${questions.at(-1).id}\par\vspace{2mm}
-${index === 0 && half === 0 ? tex`\noindent Award one point per correct answer. Round I answers are single letters. For Questions 19 and 20, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
-${questions.map(entry).join('\n')}`))
+${index === 0 ? tex`\noindent Award one point per correct answer. Round I answers are single letters. For Question 15, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
+${questions.map(entry).join('\n')}`)
 
-const key = tex`\documentclass[11pt,a4paper]{article}
-\usepackage[margin=19mm]{geometry}
+const key = tex`\documentclass[10pt,a4paper]{article}
+\usepackage[margin=15mm]{geometry}
 \usepackage{fontspec}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Latin Modern Roman}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1.2pt}
+\setlength{\parskip}{0.6pt}
+\linespread{0.92}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 {\large\bfseries ${text(quiz.title)}\par}

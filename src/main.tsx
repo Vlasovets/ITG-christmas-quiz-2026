@@ -19,15 +19,21 @@ type Question = {
 type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'; deadline: number }
 
 const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
+const questionCount = quiz.rounds.reduce((sum, round) => sum + round.questions.length, 0)
 const minute = 60_000
 const originalStorageKey = 'eml-christmas-quiz-2027:completed'
 const roundFormatStorageKey = originalStorageKey + ':v2'
 const previousStorageKey = originalStorageKey + ':v3'
-const storageKey = originalStorageKey + ':v4'
+const fullQuizStorageKey = originalStorageKey + ':v4'
+const storageKey = originalStorageKey + ':v5'
 const roundNumbers = ['I', 'II', 'III']
 const movedQuestions = new Map([[6, 21], [21, 6], [26, 8]])
 const replacedQuestions = new Set([8, 16])
 const replacedRoundThreeQuestions = new Set([22, 23, 24, 25])
+const removedQuestions = new Set([3, 6, 7, 16, 20, 22, 29, 30])
+const shortenedQuestionNumbers = new Map(Array.from({ length: 30 }, (_, index) => index + 1)
+  .filter(id => !removedQuestions.has(id))
+  .map((id, index) => [id, index + 1]))
 
 function revisedQuestionNumber(id: number) {
   if (id === 1) return 28
@@ -38,19 +44,22 @@ function revisedQuestionNumber(id: number) {
 function readProgress(): number[] {
   try {
     const current = localStorage.getItem(storageKey)
+    const fullQuiz = localStorage.getItem(fullQuizStorageKey)
     const previous = localStorage.getItem(previousStorageKey)
     const roundFormat = localStorage.getItem(roundFormatStorageKey)
-    const saved: unknown = JSON.parse(current ?? previous ?? roundFormat ?? localStorage.getItem(originalStorageKey) ?? '[]')
+    const saved: unknown = JSON.parse(current ?? fullQuiz ?? previous ?? roundFormat ?? localStorage.getItem(originalStorageKey) ?? '[]')
     if (Array.isArray(saved)) {
-      const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 30)
+      const maxId = current === null ? 30 : questionCount
+      const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= maxId)
       if (current !== null) return [...new Set(ids)]
       const roundFormatIds = previous === null && roundFormat === null ? ids.map(revisedQuestionNumber) : ids
       const previousIds = previous !== null ? ids : roundFormatIds
         .filter(id => !replacedQuestions.has(id))
         .map(id => movedQuestions.get(id) ?? id)
-      return [...new Set(previousIds
+      const fullQuizIds = fullQuiz !== null ? ids : previousIds
         .filter(id => !replacedRoundThreeQuestions.has(id))
-        .map(id => id === 6 ? 22 : id))]
+        .map(id => id === 6 ? 22 : id)
+      return [...new Set(fullQuizIds.map(id => shortenedQuestionNumbers.get(id)).filter(id => id !== undefined))]
     }
   } catch {
     // The board still works in browsers that disable local storage.
@@ -310,7 +319,7 @@ function App() {
           <div className="hero">
             <div className="ornament" aria-hidden="true"><span />✦<span /></div>
             <h1>{quiz.title}</h1>
-            <p>Three rounds · Ten questions each · One minute per envelope</p>
+            <p>Three rounds · {questionCount} questions · One minute per envelope</p>
           </div>
 
           <div className="rounds">
@@ -320,7 +329,7 @@ function App() {
                   <h2 id={`round-${index}`}><span>Round {roundNumbers[index]}</span>{round.name}</h2>
                   <span className="round-line" />
                 </div>
-                <div className="envelopes">
+                <div className="envelopes" style={{ '--columns': round.questions.length } as CSSProperties}>
                   {round.questions.map(question => {
                     const done = completed.includes(question.id)
                     return (
@@ -341,9 +350,9 @@ function App() {
       )}
 
       <footer className="bottom-bar">
-        <p className="progress" aria-live="polite"><span aria-hidden="true" />{completed.length} of 30 completed</p>
+        <p className="progress" aria-live="polite"><span aria-hidden="true" />{completed.length} of {questionCount} completed</p>
         <button type="button" className="reset-button" onClick={() => {
-          if (window.confirm('Reset quiz progress? All 30 envelopes will be marked unopened.')) save([])
+          if (window.confirm(`Reset quiz progress? All ${questionCount} envelopes will be marked unopened.`)) save([])
         }}>Reset progress</button>
       </footer>
       {notice && <p className="notice" role="status">{notice}</p>}
