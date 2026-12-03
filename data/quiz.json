@@ -6,28 +6,6 @@
       "questions": [
         {
           "id": 1,
-          "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
-          "answer": "The court and the marketplace.",
-          "accept": [
-            "Court and market",
-            "Law courts and bazaar"
-          ],
-          "explanation": "The joke is that the two favourite pastimes were taking each other to court and haggling.",
-          "sources": [
-            {
-              "label": "Herodotus, Histories 6.58",
-              "url": "https://sacred-texts.com/book/the-history-of-herodotus/50-6"
-            },
-            {
-              "label": "Link supplied with the original wording",
-              "url": "https://4brain.ru/prodazhi/upravlenie.php"
-            }
-          ],
-          "scoring": "exact",
-          "note": "Herodotus describes ten days of mourning with no public assemblies or elections for magistrates. The remark attributed to Xerxes comes from the quiz anecdote. Score the two institutions given in the answer."
-        },
-        {
-          "id": 2,
           "prompt": "In which country did the Caesar salad originate?",
           "answer": "Mexico.",
           "accept": [
@@ -41,10 +19,17 @@
               "url": "https://newsroom.ap.org/editorial-photos-videos/detail?itemid=f44bebce866441c590cd42ef0477f546&mediatype=photo"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Italy",
+            "B": "Mexico",
+            "C": "Greece",
+            "D": "United States"
+          },
+          "correctChoice": "B"
         },
         {
-          "id": 3,
+          "id": 2,
           "prompt": "According to the traditional explanation, what animal gave the Canary Islands their name?",
           "answer": "Dogs.",
           "accept": [
@@ -61,10 +46,17 @@
               "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/ganaderia/galerias/doc/publicaciones/Las-razas-ganaderas-74-75.pdf#page=68"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Goats",
+            "B": "Songbirds",
+            "C": "Rabbits",
+            "D": "Dogs"
+          },
+          "correctChoice": "D"
         },
         {
-          "id": 4,
+          "id": 3,
           "prompt": "Before Mario had a single extra life, what did Nintendo make when it was founded in Kyoto in 1889?",
           "answer": "Playing cards.",
           "accept": [
@@ -78,10 +70,17 @@
               "url": "https://www.nintendo.com/de-de/Unternehmen/Unternehmen-625946.html"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Playing cards",
+            "B": "Clocks",
+            "C": "Mechanical toys",
+            "D": "Musical instruments"
+          },
+          "correctChoice": "A"
         },
         {
-          "id": 5,
+          "id": 4,
           "prompt": "On a night out, YOLO means “You Only Live Once.” What does it stand for when the thing taking a quick look is an object detector?",
           "answer": "You Only Look Once.",
           "accept": [],
@@ -92,10 +91,17 @@
               "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Your Object Lies Outside",
+            "B": "You Only Learn Once",
+            "C": "You Only Look Once",
+            "D": "You Observe Labels Only"
+          },
+          "correctChoice": "C"
         },
         {
-          "id": 6,
+          "id": 5,
           "prompt": "Which artist designed the daisy-shaped Chupa Chups logo in 1969?",
           "answer": "Salvador Dalí.",
           "accept": [
@@ -109,11 +115,18 @@
               "url": "https://www.chupachups.de/geschichte"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Pablo Picasso",
+            "B": "Salvador Dalí",
+            "C": "Andy Warhol",
+            "D": "Joan Miró"
+          },
+          "correctChoice": "B"
         },
         {
-          "id": 7,
-          "prompt": "Guinness recorded one Danish company making about 381 million tyres in 2010. Which company was it?",
+          "id": 6,
+          "prompt": "Guinness recorded one company making about 381 million tyres in 2010. Which company was it?",
           "answer": "The LEGO Group.",
           "accept": [
             "LEGO"
@@ -125,10 +138,17 @@
               "url": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Continental",
+            "B": "Michelin",
+            "C": "Bridgestone",
+            "D": "The LEGO Group"
+          },
+          "correctChoice": "D"
         },
         {
-          "id": 8,
+          "id": 7,
           "prompt": "What is the maximum number of pieces you can make with three straight cuts through a flat pizza, without moving or stacking the pieces?",
           "answer": "Seven.",
           "accept": [
@@ -141,10 +161,17 @@
               "url": "https://mathworld.wolfram.com/CircleDivisionbyLines.html"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Six",
+            "B": "Eight",
+            "C": "Seven",
+            "D": "Nine"
+          },
+          "correctChoice": "C"
         },
         {
-          "id": 9,
+          "id": 8,
           "prompt": "Counting overseas regions, France shares its longest land border with which country?",
           "answer": "Brazil.",
           "accept": [],
@@ -155,11 +182,18 @@
               "url": "https://cnig.gouv.fr/IMG/documents_wordpress/frontiere/2021_d.pdf#page=34"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "choices": {
+            "A": "Brazil",
+            "B": "Spain",
+            "C": "Germany",
+            "D": "Belgium"
+          },
+          "correctChoice": "A"
         },
         {
-          "id": 10,
-          "prompt": "How many islands did Statistics Sweden count in its 2013 inventory? Write one number. The closest team or teams score.",
+          "id": 9,
+          "prompt": "How many islands did Statistics Sweden count in its 2013 inventory?",
           "answer": "267,570.",
           "accept": [],
           "explanation": "The inventory included artificial islands and tiny islands down to nine square metres. Only 984 had a registered permanent population.",
@@ -169,8 +203,44 @@
               "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/housing-construction-and-building/land-use/land-use-in-proximity-to-shoreline/pong/statistical-news/coast-shores-and-islands-in-sweden-2013"
             }
           ],
-          "scoring": "closest",
-          "note": "Use absolute difference. Give one point to each team tied for the smallest difference."
+          "scoring": "exact",
+          "choices": {
+            "A": "26,757",
+            "B": "267,570",
+            "C": "67,527",
+            "D": "126,750"
+          },
+          "correctChoice": "B"
+        },
+        {
+          "id": 10,
+          "prompt": "In Jürgen Schmidhuber’s published account of influential AI, which technology did he NOT trace back to work from his labs?",
+          "answer": "Generative diffusion models.",
+          "accept": [],
+          "explanation": "Schmidhuber credits his labs with LSTMs and Highway Networks. He also argues that GANs are a special case of his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
+          "sources": [
+            {
+              "label": "Schmidhuber, his account of work from his labs",
+              "url": "https://people.idsia.ch/~juergen/most-cited-neural-nets.html"
+            },
+            {
+              "label": "Goodfellow et al., Generative Adversarial Nets, NeurIPS 2014",
+              "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html"
+            },
+            {
+              "label": "Sohl-Dickstein et al., generative diffusion, ICML 2015",
+              "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+            }
+          ],
+          "scoring": "exact",
+          "note": "Score this against Schmidhuber’s published account. The GAN connection is his priority claim. Goodfellow and collaborators published the GAN formulation in 2014.",
+          "choices": {
+            "A": "Long short-term memory (LSTM)",
+            "B": "Highway Networks",
+            "C": "Generative adversarial networks (GANs)",
+            "D": "Generative diffusion models"
+          },
+          "correctChoice": "D"
         }
       ]
     },
@@ -486,25 +556,25 @@
         },
         {
           "id": 28,
-          "prompt": "In one famous ML setup, a counterfeiter learns to make convincing samples while a detective learns to spot the fakes. Jürgen Schmidhuber later argued that the setup fits his earlier work on artificial curiosity. What family of models is it?",
-          "answer": "Generative adversarial networks.",
+          "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
+          "answer": "The court and the marketplace.",
           "accept": [
-            "GAN",
-            "GANs"
+            "Court and market",
+            "Law courts and bazaar"
           ],
-          "explanation": "Goodfellow and collaborators published the GAN formulation in 2014. Schmidhuber argued in 2020 that GANs are a special case of his earlier artificial-curiosity framework. That is his published priority argument.",
+          "explanation": "The joke is that the two favourite pastimes were taking each other to court and haggling.",
           "sources": [
             {
-              "label": "Goodfellow et al., NeurIPS 2014",
-              "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html"
+              "label": "Herodotus, Histories 6.58",
+              "url": "https://sacred-texts.com/book/the-history-of-herodotus/50-6"
             },
             {
-              "label": "Schmidhuber, Neural Networks, 2020",
-              "url": "https://www.sciencedirect.com/science/article/pii/S0893608020301283"
+              "label": "Link supplied with the original wording",
+              "url": "https://4brain.ru/prodazhi/upravlenie.php"
             }
           ],
           "scoring": "exact",
-          "note": "Score the family of models. The question does not require agreement with the priority claim."
+          "note": "Herodotus describes ten days of mourning with no public assemblies or elections for magistrates. The remark attributed to Xerxes comes from the quiz anecdote. Score the two institutions given in the answer."
         },
         {
           "id": 29,

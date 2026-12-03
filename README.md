@@ -1,6 +1,6 @@
 # EML Christmas Quiz 2027
 
-A projector-friendly advent calendar with 30 open-ended questions across three rounds. The quiz mixes pub trivia, local TUM history, research anecdotes, and five photographs.
+A projector-friendly advent calendar with 30 questions across three rounds. Round I is multiple choice. Rounds II and III are open-ended. The quiz mixes pub trivia, local TUM history, research anecdotes, and five photographs.
 
 ## Launch
 
@@ -24,11 +24,11 @@ For the event, build once before going offline. The preview server serves the bu
 4. When time runs out, the envelope closes and is marked complete. Completed envelopes can still be reopened. Progress is saved in this browser for this URL. **Reset progress** clears it after confirmation.
 5. Open **Answer review** when ready to score. Expand individual questions to see answers, accepted alternatives, explanations, and source links.
 
-Each correct answer is worth one point. Questions 10 and 20 award one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring Question 1.
+Each correct answer is worth one point. Question 20 awards one point to every team whose estimate is closest by absolute difference. Follow the historical note in the key when scoring the Sparta question (Question 28).
 
 ## Edit and print
 
-Edit [data/quiz.json](data/quiz.json) for questions, answers, accepted alternatives, scoring, sources, and photograph credits. Keep exactly three rounds of ten questions numbered in order. Store new local photos in `public/images/` and set their relative file paths, alt text, original source, creator and usage terms in the data. The build validates the question structure and photo files.
+Edit [data/quiz.json](data/quiz.json) for questions, answers, accepted alternatives, scoring, sources, and photograph credits. Keep exactly three rounds of ten questions numbered in order. For Round I, use four `choices` labelled A through D and set `correctChoice` to the winning letter. Store new local photos in `public/images/` and set their relative file paths, alt text, original source, creator and usage terms in the data. The build validates the question structure and photo files.
 
 The [answer sheet LaTeX source](print/answer-sheet.tex) is independently editable. When changing round names, update its section labels to match the JSON. The [quizmaster key LaTeX source](print/quizmaster-key.tex) is generated from the JSON. To regenerate the key and both PDFs, install XeLaTeX with `geometry` and `fontspec`, then run:
 

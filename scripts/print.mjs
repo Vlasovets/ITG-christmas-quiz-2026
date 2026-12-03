@@ -21,9 +21,13 @@ function entry(question) {
     sources.push(link(question.image.url, 'Photograph') + ': ' +
       link(question.image.licenseUrl, question.image.credit) + '. ' + text(question.image.changes))
   }
+  const choices = question.choices && Object.entries(question.choices).map(([letter, option]) =>
+    tex`\textbf{${letter}.} ${text(option)}`).join(tex`\quad `)
+  const answer = question.correctChoice ? `${question.correctChoice}. ${question.answer}` : question.answer
   return tex`\begin{samepage}
 \noindent\textbf{${question.id}.}\enspace ${text(question.prompt)}\par
-\noindent\textbf{Answer.} ${text(question.answer)}\par
+${choices ? tex`{\small\noindent ${choices}\par}` : ''}
+\noindent\textbf{Answer.} ${text(answer)}\par
 ${question.accept.length ? tex`\noindent\textbf{Also accept.} ${text(question.accept.join(' / '))}\par` : ''}
 \noindent ${text(question.explanation)}\par
 ${question.note ? tex`\noindent\emph{${text(question.note)}}\par` : ''}
@@ -37,7 +41,7 @@ const pages = quiz.rounds.flatMap((round, index) =>
   [round.questions.slice(0, 5), round.questions.slice(5)].map((questions, half) =>
     tex`\section*{Round ${roman[index]} \quad ${text(round.name)}}%
 \noindent Questions ${questions[0].id}--${questions.at(-1).id}\par\vspace{2mm}
-${index === 0 && half === 0 ? tex`\noindent Award one point per correct answer. For Questions 10 and 20, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
+${index === 0 && half === 0 ? tex`\noindent Award one point per correct answer. Round I answers are single letters. For Question 20, award one point to every team whose guess is closest. Both parts of a multi-part answer are required.\par\medskip` : ''}
 ${questions.map(entry).join('\n')}`))
 
 const key = tex`\documentclass[11pt,a4paper]{article}

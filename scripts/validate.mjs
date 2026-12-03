@@ -15,6 +15,16 @@ quiz.rounds.forEach((round, index) => {
     require(Array.isArray(question.accept), `Missing accepted-alternatives array on question ${id}`)
     require(['exact', 'closest'].includes(question.scoring), `Invalid scoring on question ${id}`)
     require(question.scoring !== 'closest' || question.note, `Missing scoring note on question ${id}`)
+    if (index === 0) {
+      const { choices, correctChoice } = question
+      require(choices && Object.keys(choices).join('') === 'ABCD' &&
+        Object.values(choices).every(choice => typeof choice === 'string' && choice.trim()) &&
+        new Set(Object.values(choices)).size === 4 &&
+        Object.hasOwn(choices, correctChoice) && question.scoring === 'exact',
+      `Question ${id} requires four distinct choices and one correct letter`)
+    } else {
+      require(!question.choices && !question.correctChoice, `Question ${id} must be open-ended`)
+    }
     require(question.sources.length && question.sources.every(source =>
       source.label && new URL(source.url).protocol === 'https:'), `Missing source on question ${id}`)
     if (question.image) {

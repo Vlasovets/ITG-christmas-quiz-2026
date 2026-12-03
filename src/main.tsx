@@ -1,21 +1,42 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import quiz from '../data/quiz.json'
+import quizData from '../data/quiz.json'
 import './styles.css'
 
-type Question = (typeof quiz.rounds)[number]['questions'][number]
+type Question = {
+  id: number
+  prompt: string
+  answer: string
+  accept: string[]
+  explanation: string
+  note?: string
+  sources: { label: string; url: string }[]
+  choices?: Record<'A' | 'B' | 'C' | 'D', string>
+  correctChoice?: string
+  image?: { file: string; alt: string; url: string; credit: string; licenseUrl: string; changes: string }
+}
 type Clock = { mode: 'ready' | 'paused'; remaining: number } | { mode: 'running'; deadline: number }
 
+const quiz: { title: string; rounds: { name: string; questions: Question[] }[] } = quizData
 const minute = 60_000
-const storageKey = 'eml-christmas-quiz-2027:completed'
+const originalStorageKey = 'eml-christmas-quiz-2027:completed'
+const storageKey = originalStorageKey + ':v2'
 const roundNumbers = ['I', 'II', 'III']
+
+function revisedQuestionNumber(id: number) {
+  if (id === 1) return 28
+  if (id === 28) return 10
+  return id <= 10 ? id - 1 : id
+}
 
 function readProgress(): number[] {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
+    const current = localStorage.getItem(storageKey)
+    const saved: unknown = JSON.parse(current ?? localStorage.getItem(originalStorageKey) ?? '[]')
     if (Array.isArray(saved)) {
-      return [...new Set(saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 30))]
+      const ids = saved.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 30)
+      return [...new Set(current === null ? ids.map(revisedQuestionNumber) : ids)]
     }
   } catch {
     // The board still works in browsers that disable local storage.
@@ -34,6 +55,14 @@ function Envelope({ id, completed = false }: { id: number; completed?: boolean }
 
 function Photo({ image }: { image: NonNullable<Question['image']> }) {
   return <img src={import.meta.env.BASE_URL + image.file} alt={image.alt} />
+}
+
+function Choices({ choices }: { choices: NonNullable<Question['choices']> }) {
+  return (
+    <ol className="question-choices" type="A" aria-label="Answer choices">
+      {Object.entries(choices).map(([letter, choice]) => <li key={letter}>{choice}</li>)}
+    </ol>
+  )
 }
 
 function QuestionDialog({ question, round, origin, onClose, onComplete }: {
@@ -134,7 +163,7 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
       }}
     >
       <div className="fly-envelope"><Envelope id={question.id} /></div>
-      <article className={`question-card ${question.image ? 'question-card--visual' : ''}`}>
+      <article className={`question-card ${question.image ? 'question-card--visual' : ''} ${question.choices ? 'question-card--choice' : ''}`}>
         <header className="card-header">
           <span>Round {roundNumbers[round]} <span className="card-divider">/</span> Question {question.id}</span>
           <button type="button" className="close-button" onClick={() => dismiss(false)}>Close <kbd>Esc</kbd></button>
@@ -142,6 +171,7 @@ function QuestionDialog({ question, round, origin, onClose, onComplete }: {
         <div className="question-content">
           {question.image && <figure className="question-photo"><Photo image={question.image} /></figure>}
           <h2 id="question-text" className={question.prompt.length > 220 ? 'question-text--long' : undefined}>{question.prompt}</h2>
+          {question.choices && <Choices choices={question.choices} />}
         </div>
         <footer className="card-footer">
           <div className="timer-block">
@@ -176,7 +206,8 @@ function Review() {
             <details key={question.id} className="review-item">
               <summary><span className="review-number">{question.id}</span><span>{question.prompt}</span></summary>
               <div className="review-body">
-                <p className="answer">{question.answer}</p>
+                {question.choices && <Choices choices={question.choices} />}
+                <p className="answer">{question.correctChoice && `${question.correctChoice}. `}{question.answer}</p>
                 {question.accept.length > 0 && <p><strong>Also accept</strong> · {question.accept.join(' / ')}</p>}
                 <p>{question.explanation}</p>
                 {question.note && <p className="scoring-note">{question.note}</p>}
