@@ -194,6 +194,9 @@ def answer_slide(i, rnd, q):
     source = f'<p class="src">Source: {esc(src[0]["label"])}</p>' if src else ""
     note = f'\n  <!-- Quizmaster note: {esc(q["note"])} -->' if q.get("note") else ""
     pic = img_tag(q["answerImage"], "pic after") if "answerImage" in q else ""
+    acls = answer_cls(q["answer"])
+    if pic:  # narrower column beside a picture: one size down
+        acls = {"a-xl": "a-l", "a-l": "a-m"}.get(acls, acls)
     split = " split" if pic else ""
     if "list" in q:
         rows = "".join(
@@ -215,7 +218,7 @@ def answer_slide(i, rnd, q):
                 f'<ol class="ranked after">{rows}</ol>')
     else:
         main = (f'<p class="prompt small">{esc(q["prompt"])}</p><div class="stack"><p class="qmark before">?</p>'
-                f'<div class="after"><p class="answer {answer_cls(q["answer"])}">{esc(q["answer"])}</p>'
+                f'<div class="after"><p class="answer {acls}">{esc(q["answer"])}</p>'
                 f'<p class="expl">{esc(q["explanation"])}</p>{accept}{source}</div></div>')
     return f'''<section class="slide has-reveal" data-fx="garland" aria-label="Answer {q["id"]}">{note}
   {head}
@@ -234,21 +237,6 @@ def closing_slide():
 </section>'''
 
 
-def credits_slide(questions):
-    rows = []
-    for q in questions:
-        for key in ("image", "answerImage"):
-            if key in q:
-                im = q[key]
-                rows.append(f'<li><b>Q{q["id"]}</b> {esc(im["credit"])} · <a href="{esc(im["url"])}">{esc(im["url"])}</a></li>')
-    return f'''<section class="slide" data-fx="garland" aria-label="Credits">
-  {header("Credits", "")}
-  <div class="body credits-body"><h2 class="h-big">Credits</h2>
-    <p class="expl">Adapted from the EML Christmas Quiz 2027 (github.com/lapalap/EML-christmas-quiz-2027). Images from Wikimedia Commons:</p>
-    <ul class="credits">{"".join(rows)}</ul></div>
-  {FOOT}
-</section>'''
-
 
 def main():
     data = json.loads(QUIZ.read_text(encoding="utf-8"))
@@ -260,7 +248,7 @@ def main():
         slides += [question_slide(i, rnd, q) for q in rnd["questions"]]
         slides.append(pens_down_slide(i, rnd))
         slides += [answer_slide(i, rnd, q) for q in rnd["questions"]]
-    slides += [closing_slide(), credits_slide(questions)]
+    slides.append(closing_slide())
     slides[0] = slides[0].replace('class="slide hero"', 'class="slide hero active visible"', 1)
 
     # copy the images the deck uses

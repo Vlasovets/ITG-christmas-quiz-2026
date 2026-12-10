@@ -579,6 +579,20 @@
         },
         {
           "id": 20,
+          "prompt": "In December 1965, the two astronauts of Gemini 6A played a Christmas song to Mission Control on a tiny harmonica and a handful of bells. The Smithsonian calls these the first musical instruments played in space. Which song?",
+          "answer": "Jingle Bells.",
+          "accept": [],
+          "explanation": "Wally Schirra and Tom Stafford played it on an eight-note Hohner “Little Lady” harmonica and small bells. The Smithsonian keeps the instruments on display.",
+          "sources": [
+            {
+              "label": "Gemini 6A mission history",
+              "url": "https://en.wikipedia.org/wiki/Gemini_6A"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 21,
           "prompt": "Every year on March 14, the Exploratorium in San Francisco celebrates an international holiday devoted to a particular ratio. Which ratio?",
           "answer": "The ratio of a circle’s circumference to its diameter (pi).",
           "accept": [
@@ -600,25 +614,39 @@
           "scoring": "exact"
         },
         {
-          "id": 21,
-          "prompt": "The story goes that researchers at a demographic research institute in Rostock used 10,000 identical household objects to model how long people live. They switched them all on at the same moment and recorded when each one stopped working. What were the objects?",
-          "answer": "Light bulbs.",
+          "id": 22,
+          "prompt": "Who is this? Hint: she was born in Scotland in 1996, made headlines around the world, and was named after a country singer.",
+          "answer": "Dolly the sheep.",
           "accept": [
-            "Lightbulbs",
-            "Incandescent bulbs"
+            "Dolly"
           ],
-          "explanation": "Bulbs of the same model have a typical lifespan, but they burn out at different times. Their failures can illustrate how lifespans vary across a population.",
+          "explanation": "Dolly was the first mammal cloned from an adult cell, at the Roslin Institute. The donor cell came from a mammary gland. Ian Wilmut: “we couldn’t think of a more impressive pair of glands than Dolly Parton’s.”",
           "sources": [
             {
-              "label": "Vokrug Sveta, original quiz question and explanation",
-              "url": "https://www.vokrugsveta.ru/articles/otvety-blestyashie-10-zakovyristykh-voprosov-iz-chto-gde-kogda-kotorye-ne-vzyal-dazhe-aleksandr-druz-id5783934/"
+              "label": "Dolly (sheep): cloning and name",
+              "url": "https://en.wikipedia.org/wiki/Dolly_(sheep)"
             }
           ],
           "scoring": "exact",
-          "note": "The source retells a quiz anecdote. Treat the 10,000-object demonstration as the premise of the puzzle."
+          "image": {
+            "file": "images/photo-dolly.jpg",
+            "alt": "Close-up of the face of a white sheep with a curly fleece, in a dark museum case.",
+            "credit": "Toni Barros, CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Dolly_face_closeup.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Re-encoded for projection."
+          },
+          "answerImage": {
+            "file": "images/answer-dolly.jpg",
+            "alt": "The preserved body of Dolly the sheep standing in a glass case at the National Museum of Scotland, with a label reading Dolly the Sheep.",
+            "credit": "TimVickers, public domain",
+            "url": "https://commons.wikimedia.org/wiki/File:Dollyscotland_(crop).jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Resized and re-encoded for projection."
+          }
         },
         {
-          "id": 22,
+          "id": 23,
           "prompt": "Pokémon or drug? For each name, write P for Pokémon or D for drug: Xerneas, Xolair, Xeljanz, Probopass, Toxapex, Zykadia.",
           "deckPrompt": "Pokémon or drug? Write P or D for each name.",
           "list": [
@@ -687,37 +715,42 @@
           "note": "Award one point if at least five of the six letters are right. Correct: P, D, D, P, P, D."
         },
         {
-          "id": 23,
-          "prompt": "In December 1965, the two astronauts of Gemini 6A played a Christmas song to Mission Control on a tiny harmonica and a handful of bells. The Smithsonian calls these the first musical instruments played in space. Which song?",
-          "answer": "Jingle Bells.",
-          "accept": [],
-          "explanation": "Wally Schirra and Tom Stafford played it on an eight-note Hohner “Little Lady” harmonica and small bells. The Smithsonian keeps the instruments on display.",
-          "sources": [
-            {
-              "label": "Gemini 6A mission history",
-              "url": "https://en.wikipedia.org/wiki/Gemini_6A"
-            }
-          ],
-          "scoring": "exact"
-        },
-        {
           "id": 24,
-          "prompt": "This rock guitarist started a PhD in astrophysics in 1971, put it aside when his band became famous, and finished it at Imperial College London in 2007, with a thesis on dust in the Solar System. Who is he?",
-          "answer": "Brian May.",
+          "prompt": "The story goes that researchers at a demographic research institute in Rostock used 10,000 identical household objects to model how long people live. They switched them all on at the same moment and recorded when each one stopped working. What were the objects?",
+          "answer": "Light bulbs.",
           "accept": [
-            "The guitarist of Queen"
+            "Lightbulbs",
+            "Incandescent bulbs"
           ],
-          "explanation": "Queen’s guitarist wrote his thesis on “A survey of radial velocities in the zodiacal dust cloud”. He started the work in 1971.",
+          "explanation": "Bulbs of the same model have a typical lifespan, but they burn out at different times. Their failures can illustrate how lifespans vary across a population.",
           "sources": [
             {
-              "label": "Brian May: education and astrophysics",
-              "url": "https://en.wikipedia.org/wiki/Brian_May"
+              "label": "Vokrug Sveta, original quiz question and explanation",
+              "url": "https://www.vokrugsveta.ru/articles/otvety-blestyashie-10-zakovyristykh-voprosov-iz-chto-gde-kogda-kotorye-ne-vzyal-dazhe-aleksandr-druz-id5783934/"
             }
           ],
-          "scoring": "exact"
+          "scoring": "exact",
+          "note": "The source retells a quiz anecdote. Treat the 10,000-object demonstration as the premise of the puzzle."
         },
         {
           "id": 25,
+          "prompt": "This punk singer paused his studies when his band became famous in 1994, then finished a PhD in molecular biology at the University of Southern California in 2017, studying HIV genomes. Hint: fittingly for a biologist, his band’s name is another word for children. Who is he?",
+          "answer": "Dexter Holland (The Offspring).",
+          "accept": [
+            "Bryan Holland",
+            "The singer of The Offspring"
+          ],
+          "explanation": "The Offspring’s singer and rhythm guitarist earned his PhD in May 2017. His thesis looked for mature microRNA sequences inside the protein-coding regions of HIV-1 genomes.",
+          "sources": [
+            {
+              "label": "Dexter Holland: education and PhD",
+              "url": "https://en.wikipedia.org/wiki/Dexter_Holland"
+            }
+          ],
+          "scoring": "exact"
+        },
+        {
+          "id": 26,
           "prompt": "When a king of Sparta died, two important institutions would close for ten days. The story goes that Xerxes, king of Persia, said this could never happen in his country: his subjects would lose two of their favourite pastimes. Which two institutions were they?",
           "answer": "The court and the marketplace.",
           "accept": [

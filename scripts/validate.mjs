@@ -6,7 +6,7 @@ function require(condition, message) {
 }
 
 require(quiz.rounds.length === 3, 'Expected exactly three rounds')
-const expectedRoundSizes = [10, 8, 7]
+const expectedRoundSizes = [10, 8, 8]
 let id = 0
 quiz.rounds.forEach((round, index) => {
   const expectedSize = expectedRoundSizes[index]
