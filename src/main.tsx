@@ -600,7 +600,7 @@ function App() {
   return (
     <div className={`app ${view === 'slides' ? 'app--slides' : ''}`}>
       <header className="top-bar">
-        <p className="wordmark"><span aria-hidden="true">✦</span> EML <span className="brand-rule" /> Christmas 2027</p>
+        <p className="wordmark"><span aria-hidden="true">✦</span> ITG <span className="brand-rule" /> Christmas 2026</p>
         <nav aria-label="Quizmaster controls">
           <button type="button" className={`nav-button ${view === 'slides' ? 'is-active' : ''}`} onClick={() => switchView('slides', slidesToggle)} ref={slidesToggle}>
             {view === 'slides' ? 'Back to calendar' : 'Answer slides'}

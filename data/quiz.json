@@ -1,5 +1,5 @@
 {
-  "title": "EML Christmas Quiz 2027",
+  "title": "ITG Christmas Quiz 2026",
   "rounds": [
     {
       "name": "Christmas Table",
@@ -57,24 +57,31 @@
         },
         {
           "id": 3,
-          "prompt": "What does YOLO stand for in the context of machine learning?",
-          "answer": "You Only Look Once.",
-          "accept": [],
-          "explanation": "The original detector predicted boxes and class probabilities from the full image in one network evaluation.",
+          "prompt": "“Christmas disease” is another name for which inherited condition?",
+          "answer": "Haemophilia B.",
+          "accept": [
+            "Hemophilia B",
+            "Factor IX deficiency"
+          ],
+          "explanation": "It is named after Stephen Christmas, the first patient described with it, in a BMJ paper published on 27 December 1952. Patients lack clotting factor IX.",
           "sources": [
             {
-              "label": "Redmon et al., CVPR 2016",
-              "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html"
+              "label": "Biggs et al., Br Med J 1952 (“Christmas Disease”)",
+              "url": "https://www.bmj.com/content/2/4799/1378"
+            },
+            {
+              "label": "PubMed record, PMID 12997790",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/12997790/"
             }
           ],
           "scoring": "exact",
           "choices": {
-            "A": "Your Object Lies Outside",
-            "B": "You Only Learn Once",
-            "C": "You Only Look Once",
-            "D": "You Observe Labels Only"
+            "A": "Haemophilia B",
+            "B": "Haemophilia A",
+            "C": "Sickle cell disease",
+            "D": "Cystic fibrosis"
           },
-          "correctChoice": "C"
+          "correctChoice": "A"
         },
         {
           "id": 4,
@@ -160,37 +167,30 @@
         },
         {
           "id": 7,
-          "prompt": "In Jürgen Schmidhuber’s published account of influential AI, which technology did he NOT trace back to work from his labs?",
-          "answer": "Generative diffusion models.",
-          "accept": [],
-          "explanation": "Schmidhuber links linear self-attention to his 1991 fast-weight work and also traces neural-network distillation to 1991. He argues that GANs build on his earlier work on adversarial artificial curiosity. Sohl-Dickstein and colleagues published a generative diffusion model in 2015.",
+          "prompt": "In the dark Arctic winter, the reflective layer at the back of a reindeer’s eye changes colour. It is golden in summer. What colour does it turn in winter?",
+          "answer": "Deep blue.",
+          "accept": [
+            "Blue"
+          ],
+          "explanation": "Raised pressure inside the eye squeezes the collagen fibres of the tapetum lucidum closer together, so it reflects shorter, bluer wavelengths. This makes the retina more sensitive in the dark, at the cost of sharpness.",
           "sources": [
             {
-              "label": "Schmidhuber, Who invented Transformer neural networks?",
-              "url": "https://people.idsia.ch/~juergen/who-invented-transformer-neural-networks.html"
+              "label": "Stokkan et al., Proc R Soc B 2013, “Shifting mirrors”",
+              "url": "https://doi.org/10.1098/rspb.2013.2451"
             },
             {
-              "label": "Schmidhuber, Who invented knowledge distillation with neural networks?",
-              "url": "https://people.idsia.ch/~juergen/who-invented-knowledge-distillation-with-neural-networks.html"
-            },
-            {
-              "label": "Goodfellow et al., Generative Adversarial Nets, NeurIPS 2014",
-              "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html"
-            },
-            {
-              "label": "Sohl-Dickstein et al., generative diffusion, ICML 2015",
-              "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.html"
+              "label": "PubMed record, PMID 24174115",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/24174115/"
             }
           ],
           "scoring": "exact",
-          "note": "Score this against Schmidhuber’s published accounts. His attention claim refers to a particular form of linear self-attention. Goodfellow and collaborators published the GAN formulation in 2014.",
           "choices": {
-            "A": "Attention mechanisms",
-            "B": "Distillation",
-            "C": "GANs",
-            "D": "Generative diffusion models"
+            "A": "Red",
+            "B": "Green",
+            "C": "Deep blue",
+            "D": "Silver"
           },
-          "correctChoice": "D"
+          "correctChoice": "C"
         },
         {
           "id": 8,
