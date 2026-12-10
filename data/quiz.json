@@ -117,22 +117,28 @@
         },
         {
           "id": 5,
-          "prompt": "Which country has the most time zones?",
-          "answer": "France.",
+          "prompt": "Listen to this piece from Tchaikovsky’s Christmas ballet The Nutcracker. Which instrument plays the twinkling melody?",
+          "answer": "Celesta.",
           "accept": [],
-          "explanation": "Guinness counts 12 for France and 13 during part of the year. France’s time zones include places as far apart as Tahiti, Paris and Wallis and Futuna. Russia has 11.",
+          "explanation": "The Dance of the Sugar Plum Fairy (1892) is the best-known piece for the celesta, a keyboard instrument whose hammers strike metal plates. The Paris harmonium builder Auguste Mustel invented it in 1886.",
           "sources": [
             {
-              "label": "Guinness World Records, most time zones",
-              "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
+              "label": "Celesta: history and repertoire",
+              "url": "https://en.wikipedia.org/wiki/Celesta"
+            },
+            {
+              "label": "The Nutcracker: premiere and score",
+              "url": "https://en.wikipedia.org/wiki/The_Nutcracker"
             }
           ],
           "scoring": "exact",
+          "note": "Audio question: after showing the question, play the opening (about 30 seconds) of the Dance of the Sugar Plum Fairy.",
+          "audio": "Play the opening of the Dance of the Sugar Plum Fairy (about 30 seconds).",
           "choices": {
-            "A": "Russia",
-            "B": "United States",
-            "C": "France",
-            "D": "China"
+            "A": "Harpsichord",
+            "B": "Glockenspiel",
+            "C": "Celesta",
+            "D": "Toy piano"
           },
           "correctChoice": "C"
         },
@@ -595,7 +601,7 @@
         },
         {
           "id": 21,
-          "prompt": "According to a quiz story set at a demographic research institute in Rostock, researchers laid out 10,000 identical-looking objects to model how long people live. The objects were put to work together and failed at different times. A small version could fit in the quizmaster’s pocket. What were they?",
+          "prompt": "The story goes that researchers at a demographic research institute in Rostock used 10,000 identical household objects to model how long people live. They switched them all on at the same moment and recorded when each one stopped working. What were the objects?",
           "answer": "Light bulbs.",
           "accept": [
             "Lightbulbs",
@@ -613,77 +619,102 @@
         },
         {
           "id": 22,
-          "prompt": "In 1654, Otto von Guericke had teams of horses pull in opposite directions on two copper hemispheres, as shown in this engraving. What kept the hemispheres together?",
-          "answer": "Atmospheric pressure.",
-          "accept": [
-            "The pressure of the surrounding air",
-            "The pressure difference between the outside air and the low-pressure interior"
+          "prompt": "Pokémon or drug? For each name, write P for Pokémon or D for drug: Xerneas, Xolair, Xeljanz, Probopass, Toxapex, Zykadia.",
+          "deckPrompt": "Pokémon or drug? Write P or D for each name.",
+          "list": [
+            "Xerneas",
+            "Xolair",
+            "Xeljanz",
+            "Probopass",
+            "Toxapex",
+            "Zykadia"
           ],
-          "explanation": "Von Guericke pumped air out of the joined hemispheres. The higher pressure of the outside air pressed the two halves together. When air was let back in, they could be separated.",
+          "listAnswer": [
+            {
+              "label": "Xerneas",
+              "value": "Pokémon",
+              "detail": "Generation VI"
+            },
+            {
+              "label": "Xolair",
+              "value": "Drug",
+              "detail": "omalizumab, for allergic asthma"
+            },
+            {
+              "label": "Xeljanz",
+              "value": "Drug",
+              "detail": "tofacitinib, for rheumatoid arthritis"
+            },
+            {
+              "label": "Probopass",
+              "value": "Pokémon",
+              "detail": "Generation IV"
+            },
+            {
+              "label": "Toxapex",
+              "value": "Pokémon",
+              "detail": "Generation VII"
+            },
+            {
+              "label": "Zykadia",
+              "value": "Drug",
+              "detail": "ceritinib, for ALK-positive lung cancer"
+            }
+          ],
+          "deckRule": "One point for at least five of six right.",
+          "answer": "P, D, D, P, P, D (Xerneas P, Xolair D, Xeljanz D, Probopass P, Toxapex P, Zykadia D).",
+          "accept": [],
+          "explanation": "Xolair (omalizumab), Xeljanz (tofacitinib) and Zykadia (ceritinib) are medicines. Xerneas, Probopass and Toxapex are Pokémon from Generations VI, IV and VII.",
           "sources": [
             {
-              "label": "Physics Today, the Magdeburg hemispheres demonstration",
-              "url": "https://physicstoday.aip.org/backscatter/magdeburg-hemispheres"
+              "label": "EMA, Xolair",
+              "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/xolair"
+            },
+            {
+              "label": "EMA, Xeljanz",
+              "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/xeljanz"
+            },
+            {
+              "label": "FDA label, Zykadia (ceritinib)",
+              "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name:ZYKADIA&limit=1"
+            },
+            {
+              "label": "National Pokédex",
+              "url": "https://pokemondb.net/pokedex/national"
             }
           ],
           "scoring": "exact",
-          "note": "The name refers to the Magdeburg hemispheres. Physics Today places the 1654 demonstration in Regensburg. If a team says “vacuum,” ask what exerted the force.",
-          "image": {
-            "file": "images/photo-magdeburg.webp",
-            "alt": "A historic engraving of two teams of horses pulling in opposite directions on a small object.",
-            "credit": "Gaspar Schott, public domain",
-            "url": "https://commons.wikimedia.org/wiki/File:Magdeburg.jpg",
-            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-            "changes": "Resized and re-encoded for projection."
-          }
+          "note": "Award one point if at least five of the six letters are right. Correct: P, D, D, P, P, D."
         },
         {
           "id": 23,
-          "prompt": "Since 1947, the Christmas tree in London’s Trafalgar Square has been a gift from one country, in thanks for Britain’s support during the Second World War. Which country?",
-          "answer": "Norway.",
-          "accept": [
-            "Oslo, Norway"
-          ],
-          "explanation": "The gift commemorates Britain’s support for Norway during the war. The tree is usually a spruce selected from the forests around Oslo.",
+          "prompt": "In December 1965, the two astronauts of Gemini 6A played a Christmas song to Mission Control on a tiny harmonica and a handful of bells. The Smithsonian calls these the first musical instruments played in space. Which song?",
+          "answer": "Jingle Bells.",
+          "accept": [],
+          "explanation": "Wally Schirra and Tom Stafford played it on an eight-note Hohner “Little Lady” harmonica and small bells. The Smithsonian keeps the instruments on display.",
           "sources": [
             {
-              "label": "London City Hall, Christmas at Trafalgar Square",
-              "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas"
+              "label": "Gemini 6A mission history",
+              "url": "https://en.wikipedia.org/wiki/Gemini_6A"
             }
           ],
-          "scoring": "exact",
-          "answerImage": {
-            "file": "images/answer-trafalgar-tree.jpg",
-            "alt": "The illuminated Norwegian spruce Christmas tree in London’s Trafalgar Square reflected in a fountain at night.",
-            "credit": "Tony Hisgett, CC BY 2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square_Christmas_Tree_(6478506541).jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-            "changes": "Resized for projection."
-          }
+          "scoring": "exact"
         },
         {
           "id": 24,
-          "prompt": "The roof shells of the Sydney Opera House look different in size and shape, but Jørn Utzon found he could make all of them from sections of one simple three-dimensional form. What was that form?",
-          "answer": "A sphere.",
+          "prompt": "This rock guitarist started a PhD in astrophysics in 1971, put it aside when his band became famous, and finished it at Imperial College London in 2007, with a thesis on dust in the Solar System. Who is he?",
+          "answer": "Brian May.",
           "accept": [
-            "A ball"
+            "The guitarist of Queen"
           ],
-          "explanation": "Sydney Opera House’s roof shells could all be cut from the same spherical geometry, making it possible to manufacture repeated components.",
+          "explanation": "Queen’s guitarist wrote his thesis on “A survey of radial velocities in the zodiacal dust cloud”. He started the work in 1971.",
           "sources": [
             {
-              "label": "Sydney Opera House, the spherical solution",
-              "url": "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+              "label": "Brian May: education and astrophysics",
+              "url": "https://en.wikipedia.org/wiki/Brian_May"
             }
           ],
-          "scoring": "exact",
-          "answerImage": {
-            "file": "images/answer-sydney-opera.jpg",
-            "alt": "The iconic white spherical roof shells of the Sydney Opera House on Sydney Harbour.",
-            "credit": "Roybb95, CC BY-SA 3.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Sails.jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-            "changes": "Resized for projection."
-          }
+          "scoring": "exact"
         },
         {
           "id": 25,

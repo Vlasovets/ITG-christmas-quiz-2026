@@ -2,7 +2,7 @@
 
 Christmas party quiz for the Institute of Translational Genomics, adapted from [lapalap/EML-christmas-quiz-2027](https://github.com/lapalap/EML-christmas-quiz-2027). It has 25 questions across three rounds of 10, 8, and 7. Round I opens with seven multiple-choice questions followed by three two-minute ranking questions (Questions 8–10). Rounds II and III are open-ended.
 
-Changes from the original: the two machine-learning questions (Q3 YOLO, Q7 Schmidhuber) were replaced by two new multiple-choice questions with the same numbers, so the printed answer sheet is unchanged. Q3 asks about "Christmas disease" (haemophilia B; Biggs et al., BMJ 1952). Q7 asks about reindeer eyes turning deep blue in winter (Stokkan et al., Proc R Soc B 2013). The title, answer sheet and quizmaster key were rebranded to ITG.
+Changes from the original: the two machine-learning questions (Q3 YOLO, Q7 Schmidhuber) were replaced by two new multiple-choice questions with the same numbers, so the printed answer sheet is unchanged. Q3 asks about "Christmas disease" (haemophilia B; Biggs et al., BMJ 1952). Q7 asks about reindeer eyes turning deep blue in winter (Stokkan et al., Proc R Soc B 2013). Four more questions were swapped out (most time zones, Magdeburg hemispheres, Trafalgar Square tree, Sydney Opera House). They became: Q5, an audio question (play the opening of Tchaikovsky's Dance of the Sugar Plum Fairy; answer: celesta); Q22, Pokémon or drug? (one point for at least five of six right); Q23, Jingle Bells on Gemini 6A; and Q24, Brian May's astrophysics PhD. Q21 (Rostock light bulbs) was reworded. The title, answer sheet and quizmaster key were rebranded to ITG.
 
 ## Slide deck (for the party)
 
@@ -56,7 +56,7 @@ Each correct answer is worth one point. Questions 8–10 are ranking questions w
 
 Edit [data/quiz.json](data/quiz.json) for questions, answers, accepted alternatives, scoring, sources, and image credits. Keep the three rounds at 10, 8, and 7 questions, numbered in order. For Round I Questions 1–7, use four `choices` labelled A through D and set `correctChoice` to the winning letter. Ranking questions (Questions 8–10) list their options in `items` and set `durationSeconds` (default 60). Store images in `public/images/` and set their relative file paths, alt text, original source, creator and usage terms in the data. The build validates the question structure and image files.
 
-The [answer sheet LaTeX source](print/answer-sheet.tex) is independently editable. When changing round names, update its section labels to match the JSON. The [quizmaster key LaTeX source](print/quizmaster-key.tex) is generated from the JSON (in this fork, the Q3 and Q7 entries were regenerated in the same format and both PDFs recompiled with XeLaTeX). To regenerate the key and both PDFs, install XeLaTeX with `geometry` and `fontspec`, then run:
+The [answer sheet LaTeX source](print/answer-sheet.tex) is independently editable. When changing round names, update its section labels to match the JSON. The [quizmaster key LaTeX source](print/quizmaster-key.tex) is generated from the JSON (in this fork it was regenerated from the JSON with a Python port of `scripts/print.mjs` and recompiled with XeLaTeX). To regenerate the key and both PDFs, install XeLaTeX with `geometry` and `fontspec`, then run:
 
 ```sh
 npm run print

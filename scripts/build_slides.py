@@ -67,8 +67,8 @@ def img_tag(img, cls):
             f'<figcaption>{esc(img["credit"])}</figcaption></figure>')
 
 
-def header(kicker, number):
-    return (f'<header class="bar"><p class="kicker">{esc(kicker)}</p>'
+def header(kicker, number, extra=""):
+    return (f'<header class="bar"><p class="kicker">{esc(kicker)}</p>{extra}'
             f'<p class="qnum">{number}</p></header>')
 
 
@@ -148,8 +148,12 @@ def choice_cards(q, answer_mode=False):
     return f'<div class="choices">{"".join(cards)}</div>'
 
 
-def item_rows(items):
-    return '<ol class="items">' + "".join(
+def dprompt(q):
+    return q.get("deckPrompt", q["prompt"])
+
+
+def item_rows(items, cls="items"):
+    return f'<ol class="{cls}">' + "".join(
         f'<li><i class="b-{BULBS[j % 5]}"></i>{esc(t)}</li>' for j, t in enumerate(items)) + "</ol>"
 
 
@@ -157,9 +161,16 @@ def question_slide(i, rnd, q):
     k = kind(q)
     secs = q.get("durationSeconds", DEFAULT_SECONDS)
     timer = f'<button class="timer" aria-label="Start timer (T)"><svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="ring" cx="80" cy="80" r="70"/></svg><span>{secs // 60}:{secs % 60:02d}</span></button>'
-    head = header(f'Round {ROMAN[i]} · {rnd["name"]}', q["id"])
-    if k == "choice":
-        body = f'<div class="body"><p class="prompt {prompt_cls(q)}">{esc(q["prompt"])}</p>{choice_cards(q)}</div>'
+    listen = f'<p class="listen"><i class="b-gold">&#9834;</i>Listen</p>' if q.get("audio") else ""
+    head = header(f'Round {ROMAN[i]} · {rnd["name"]}', q["id"], listen)
+    audio_note = f'\n  <!-- Quizmaster: {esc(q["audio"])} -->' if q.get("audio") else ""
+    rule = f'<p class="rule">{esc(q["deckRule"])}</p>' if q.get("deckRule") else ""
+    if "list" in q:
+        body = (f'<div class="body"><p class="prompt p-l">{esc(dprompt(q))}</p>'
+                f'{item_rows(q["list"], cls="items names")}{rule}</div>')
+    elif k == "choice":
+        pcls = "p-m" if q.get("audio") else prompt_cls(q)
+        body = f'<div class="body"><p class="prompt {pcls}">{esc(q["prompt"])}</p>{choice_cards(q)}</div>'
     elif k == "ranking":
         body = f'<div class="body"><p class="prompt p-m">{esc(q["prompt"])}</p>{item_rows(q["items"])}</div>'
     elif "image" in q:
@@ -167,7 +178,7 @@ def question_slide(i, rnd, q):
                 f'{img_tag(q["image"], "pic big")}</div>')
     else:
         body = f'<div class="body center"><p class="prompt {prompt_cls(q)}">{esc(q["prompt"])}</p></div>'
-    return f'''<section class="slide" data-fx="garland" data-timer="{secs}" aria-label="Question {q["id"]}">
+    return f'''<section class="slide" data-fx="garland" data-timer="{secs}" aria-label="Question {q["id"]}">{audio_note}
   {head}
   {body}
   {timer}
@@ -184,7 +195,15 @@ def answer_slide(i, rnd, q):
     note = f'\n  <!-- Quizmaster note: {esc(q["note"])} -->' if q.get("note") else ""
     pic = img_tag(q["answerImage"], "pic after") if "answerImage" in q else ""
     split = " split" if pic else ""
-    if k == "choice":
+    if "list" in q:
+        rows = "".join(
+            f'<li><b>{n}</b><span class="lab">{esc(r["label"])}</span>'
+            f'<span class="val {"pk" if r["value"].startswith("Pok") else "dr"}">{esc(r["value"])}</span>'
+            f'<span class="det">{esc(r["detail"])}</span></li>' for n, r in enumerate(q["listAnswer"], 1))
+        main = (f'<p class="prompt small">{esc(dprompt(q))}</p>'
+                f'<div class="before">{item_rows(q["list"], cls="items names")}</div>'
+                f'<ol class="ranked tight after">{rows}</ol>')
+    elif k == "choice":
         main = (f'<p class="prompt small">{esc(q["prompt"])}</p>{choice_cards(q, answer_mode=True)}'
                 f'<div class="after"><p class="expl">{esc(q["explanation"])}</p>{source}</div>')
     elif k == "ranking":
@@ -210,7 +229,6 @@ def closing_slide():
   <div class="hero-text">
     <p class="kicker reveal">Scores to the quizmaster</p>
     <h1 class="reveal">Merry<br><span class="red">Christmas</span></h1>
-    <p class="lede reveal">and a happy 2027 from the Institute of Translational Genomics.</p>
   </div>
   <div class="snowline"></div>
 </section>'''
@@ -246,6 +264,7 @@ def main():
     slides[0] = slides[0].replace('class="slide hero"', 'class="slide hero active visible"', 1)
 
     # copy the images the deck uses
+    shutil.rmtree(OUT_DIR / "images", ignore_errors=True)  # drop images no longer used
     (OUT_DIR / "images").mkdir(parents=True, exist_ok=True)
     for q in questions:
         for key in ("image", "answerImage"):
